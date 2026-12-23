@@ -16,7 +16,7 @@ import { useAppStore, useActiveSettings } from '@/store/useAppStore';
 import { useTranslations } from '@/i18n';
 import { LotusEmblem } from '@/components/AvatarBadge';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.3.2';
 const CONTACT_EMAIL = 'isukaharuki@gmail.com';
 const CONTACT_EMAIL_HREF = 'mailto:isukaharuki@gmail.com';
 const CONTACT_TELEGRAM = 't.me/htetmyethtun';

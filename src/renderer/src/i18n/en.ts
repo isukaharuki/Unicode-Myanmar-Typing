@@ -208,7 +208,7 @@ export const en = {
     copiedToast: 'Copied to clipboard:',
     openLinkError: 'Could not open link:',
     highlightsHeading: 'App Highlights',
-    highlightRealmsTitle: '5 Realms · 32 Levels',
+    highlightRealmsTitle: '5 Realms · 47 Levels',
     highlightRealmsDesc: 'Progressive curriculum from basics to advanced mastery with Free Explore.',
     highlightLayoutsTitle: 'Dual Myanmar Layouts',
     highlightLayoutsDesc: 'Pyidaungsu / Myanmar3 (ေ-first) and Windows Visual Order support.',

@@ -3,6 +3,7 @@ import os from 'os';
 import path from 'path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { StoreRepository } from '../src/main/store';
+import { STARTER_CUSTOM_PARAGRAPHS } from '../src/shared/types';
 
 const tempDirs: string[] = [];
 
@@ -75,5 +76,55 @@ describe('StoreRepository', () => {
     const recovered = new StoreRepository(file);
     expect(recovered.getSnapshot().profiles.length).toBe(1);
     expect(fs.existsSync(file)).toBe(true);
+  });
+
+  it('auto-adds missing starter custom paragraphs without overwriting existing entries', () => {
+    const file = makeTempStorePath();
+    const now = new Date().toISOString();
+    const oldStore = {
+      schemaVersion: 1,
+      activeProfileId: 'p1',
+      profiles: [
+        {
+          id: 'p1',
+          name: 'Existing Learner',
+          avatarId: 'lotus',
+          createdAt: now,
+          lastActiveAt: now,
+          settings: {}
+        }
+      ],
+      progressByProfile: {
+        p1: {
+          lessons: {},
+          sessions: [],
+          customParagraphs: [
+            {
+              ...STARTER_CUSTOM_PARAGRAPHS[0],
+              title: 'My Edited Pond',
+              bestSpm: 29,
+              attempts: 4,
+              createdAt: now,
+              updatedAt: now
+            }
+          ],
+          weakKeys: {},
+          totalKeystrokes: 0,
+          totalMinutes: 0,
+          streakDays: 0,
+          lastStreakDate: null
+        }
+      }
+    };
+    fs.writeFileSync(file, JSON.stringify(oldStore), 'utf-8');
+
+    const repo = new StoreRepository(file);
+    const paragraphs = repo.getSnapshot().progressByProfile['p1'].customParagraphs;
+    expect(paragraphs.length).toBe(STARTER_CUSTOM_PARAGRAPHS.length);
+    expect(paragraphs.length).toBe(10);
+    const edited = paragraphs.find((p) => p.id === STARTER_CUSTOM_PARAGRAPHS[0].id);
+    expect(edited?.title).toBe('My Edited Pond');
+    expect(edited?.bestSpm).toBe(29);
+    expect(edited?.attempts).toBe(4);
   });
 });

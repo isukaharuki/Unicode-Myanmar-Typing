@@ -38,8 +38,10 @@ describe('keymaps', () => {
     expect(codes.size).toBe(47);
   });
 
-  it('ensures 100% of characters across all 32 curriculum levels are reachable on pyidaungsu-my3', () => {
-    expect(LESSONS.length).toBe(32);
+  it('ensures 100% of characters across all 47 curriculum levels are reachable on pyidaungsu-my3', () => {
+    expect(LESSONS.length).toBe(47);
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(47);
+    expect(LESSONS.map((l) => l.order)).toEqual(Array.from({ length: 47 }, (_, i) => i + 1));
 
     const unreachable: string[] = [];
     for (const lesson of LESSONS) {

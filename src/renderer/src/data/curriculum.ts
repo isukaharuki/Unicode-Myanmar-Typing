@@ -23,7 +23,7 @@ export interface RealmDefinition {
 export interface LessonDefinition {
   id: string;
   realmId: RealmId;
-  order: number; // 1..32
+  order: number; // 1..47
   titleEn: string;
   titleMy: string;
   subtitleEn: string;
@@ -234,12 +234,66 @@ export const LESSONS: LessonDefinition[] = [
     ],
     starThresholds: BASIC_STARS
   },
+  {
+    id: 'l06b-home-asat-dot',
+    realmId: 'lotus-bud',
+    order: 7,
+    titleEn: 'Asat & Aukmyit Rhythm',
+    titleMy: 'အသတ်နှင့် အောက်မြစ် စည်းချက်',
+    subtitleEn: 'Consonant → ် → ့  (F → H)',
+    subtitleMy: 'အသတ် (်) အရင်ရိုက်ပြီး အောက်မြစ် (့) နောက်မှရိုက်ပါ',
+    introTipEn: 'Even though Unicode stores ့ before ်, always press F (်) first and H (့) after: င → ် → ့.',
+    introTipMy: 'င့် နှင့် န့် တို့ကို ရိုက်ရာတွင် ဗျည်း → ် (F) → ့ (H) အစဉ်အတိုင်း သက်သောင့်သက်သာ ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'င် င့် ကင် ကင့် မင် မင့် သင် သင့် ငင် ငင့်',
+      'သင့် မင့် ကင့် င် င့် သစ် မစ် ကစ် ငစ် ကြစ် မြစ်',
+      'ကင်း မင်း သင်း သင့်မြတ် ငြိမ်း ကျင့် မြင့် နင့် ခင့်'
+    ],
+    starThresholds: BASIC_STARS
+  },
+  {
+    id: 'l06c-home-anusvara-u',
+    realmId: 'lotus-bud',
+    order: 8,
+    titleEn: 'Anusvara & Vowel U Harmony',
+    titleMy: 'သေးသေးတင်နှင့် တစ်ချောင်းငင်',
+    subtitleEn: 'Consonant → ံ → ု → း  (Shift+H → K → ;)',
+    subtitleMy: 'သေးသေးတင် (ံ) အရင်ရိုက်ပြီး တစ်ချောင်းငင် (ု) နောက်မှရိုက်ပါ',
+    introTipEn: 'Flow smoothly with ံ (Shift+H) before ု (K) in everyday words like သုံး, မုံး, and ကုံ.',
+    introTipMy: 'သုံး နှင့် ကုံ ကဲ့သို့ စာလုံးများတွင် ဗျည်း → ံ (Shift+H) → ု (K) → း (;) အစဉ်အတိုင်း ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ကံ ကု ကုံ ငံ ငု ငုံ သံ သု သုံ မံ မု မုံ',
+      'ကုံး ငုံး သုံး မုံး ကုံ ငုံ သုံ မုံ ကြုံ မြုံ သုံ့',
+      'သုံး ကုံး မုံး ငုံး ကုံသုံး မုံသုံး သုံ့ ကုံ့'
+    ],
+    starThresholds: BASIC_STARS
+  },
+  {
+    id: 'l06d-home-e-first-switch',
+    realmId: 'lotus-bud',
+    order: 9,
+    titleEn: 'Calm ေ-First Switching',
+    titleMy: 'သဝေထိုး (ေ) အရင်ရိုက် လေ့ကျင့်မှု',
+    subtitleEn: 'Switching ေ-first with ိ ီ ု ူ ဲ ံ ့ း',
+    subtitleMy: 'ေ-ရှေ့ရိုက်သရနှင့် ကျန်သရများ အပြောင်းအလဲ',
+    introTipEn: 'Lead with A (ေ) only before the consonant, then return to regular vowels right after the next consonant.',
+    introTipMy: 'သဝေထိုး (ေ) ပါသည့် စာလုံးများကို A မှစတင်ရိုက်ပြီး ကျန်သရများကို ဗျည်းနောက်မှ ဆက်ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ကေ ကိ ကေး ကီး ငေ ငု ငေး ငူး သေ သိ သေး သီး မေ မု မေး မူး',
+      'ကြေ ကြိ ကြေး ကြီး မြေ မြု မြေး မြူ သွေ သွိ ကွေ ကွဲ မှေ မှီ',
+      'မေး သေး ကေး သုံ မုံ ကင့် သင့် မင့် ငြိမ်း ကြေး မြေး'
+    ],
+    starThresholds: BASIC_STARS
+  },
 
   // ── REALM 2: CLOUD PAGODA TERRACE (Fundamentals — Full Alphabet) ───────────
   {
     id: 'l07-top-left',
     realmId: 'cloud-pagoda',
-    order: 7,
+    order: 10,
     titleEn: 'Cloud Steps: Left Top Row',
     titleMy: 'တိမ်လှေကား — ဘယ်ဘက်အပေါ်တန်း',
     subtitleEn: 'ဆ  တ  န  မ  အ  (Q W E R T)',
@@ -256,7 +310,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l08-top-right',
     realmId: 'cloud-pagoda',
-    order: 8,
+    order: 11,
     titleEn: 'Cloud Steps: Right Top Row',
     titleMy: 'တိမ်လှေကား — ညာဘက်အပေါ်တန်း',
     subtitleEn: 'ပ  က  င  သ  စ  ဟ  (Y U I O P [)',
@@ -273,7 +327,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l09-bottom-left',
     realmId: 'cloud-pagoda',
-    order: 9,
+    order: 12,
     titleEn: 'Terrace Breeze: Left Bottom Row',
     titleMy: 'ရှုခင်းခန်း — ဘယ်ဘက်အောက်တန်း',
     subtitleEn: 'ဖ  ထ  ခ  လ  ဘ  (Z X C V B)',
@@ -290,7 +344,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l10-bottom-right-aa',
     realmId: 'cloud-pagoda',
-    order: 10,
+    order: 13,
     titleEn: 'Twin Aa: ါ vs ာ Mastery',
     titleMy: 'မောက်ချ (ါ) နှင့် ဝိုက်ချ (ာ) ခွဲခြားခြင်း',
     subtitleEn: 'ည  ာ  (N M)  vs  ါ  (G)',
@@ -307,7 +361,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l11-shift-left-consonants',
     realmId: 'cloud-pagoda',
-    order: 11,
+    order: 14,
     titleEn: 'Skyward Shift: Left Hand',
     titleMy: 'Shift ဗျည်းများ — ဘယ်လက်',
     subtitleEn: 'ဈ  ဝ  ဗ  ဇ  ဌ  ဃ  ဠ  ယ',
@@ -324,7 +378,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l12-shift-right-consonants',
     realmId: 'cloud-pagoda',
-    order: 12,
+    order: 15,
     titleEn: 'Skyward Shift: Right Hand',
     titleMy: 'Shift ဗျည်းများ — ညာလက်',
     subtitleEn: 'ဏ  ဒ  ဓ  ဂ  ဉ  (Shift + P K L ; N)',
@@ -341,7 +395,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l13-ra-and-wa-zero',
     realmId: 'cloud-pagoda',
-    order: 13,
+    order: 16,
     titleEn: 'Curved Ra & True Wa',
     titleMy: 'ရကောက် (ရ) နှင့် ဝလုံး (ဝ) သန့်ရှင်းစွာရိုက်ခြင်း',
     subtitleEn: 'ရ  (Shift + 7)  vs  ဝ  (Shift + W)  vs  ၀  (0)',
@@ -358,7 +412,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l14-pagoda-full-alphabet',
     realmId: 'cloud-pagoda',
-    order: 14,
+    order: 17,
     titleEn: 'Full Pagoda Alphabet Roll',
     titleMy: 'တိမ်စေတီ ဗျည်းအားလုံး စုစည်းလေ့ကျင့်မှု',
     subtitleEn: 'All core Myanmar consonants in melodic groups',
@@ -372,12 +426,66 @@ export const LESSONS: LessonDefinition[] = [
     ],
     starThresholds: FUND_STARS
   },
+  {
+    id: 'l14b-similar-pairs',
+    realmId: 'cloud-pagoda',
+    order: 18,
+    titleEn: 'Confusable Consonant Pairs',
+    titleMy: 'ပုံသဏ္ဌာန်တူ ဗျည်းအတွဲများ',
+    subtitleEn: 'က/ဂ  ခ/ဃ  စ/ဆ  တ/ထ  ပ/ဖ  ဗ/ဘ  န/ဏ  ဉ/ည  ရ/ယ  ဝ/၀',
+    subtitleMy: 'အမှားများတတ်သော ဗျည်းအတွဲများကို တိကျစွာ ခွဲခြားခြင်း',
+    introTipEn: 'Slow down on similar shapes—especially consonant ဝ (Shift+W) vs digit ၀ (0) and ဉ vs ည.',
+    introTipMy: 'ပုံစံတူအက္ခရာများဖြစ်သော ဝ/၀၊ ဉ/ည၊ န/ဏ နှင့် ရ/ယ တို့ကို ဂရုတစိုက် ခွဲခြားရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'က ဂ ခ ဃ စ ဆ တ ထ ပ ဖ ဗ ဘ န ဏ ဉ ည ရ ယ လ ဠ ဝ ၀',
+      'ကာ ဂါ ခါ ဃာ စာ ဆာ တာ ထာ ပါ ဖာ ဗာ ဘာ နာ ဏာ ညာ ရာ ယာ လာ ဝါ',
+      'ဝန် ၀၁ ဉာဏ် ညာဏ ဂုဏ် ခေတ် ဃောသ စိတ် ဆိတ် တန် ထန် ပန်း ဖန်း'
+    ],
+    starThresholds: FUND_STARS
+  },
+  {
+    id: 'l14c-tall-round-aa-words',
+    realmId: 'cloud-pagoda',
+    order: 19,
+    titleEn: 'Tall ါ & Round ာ Words',
+    titleMy: 'မောက်ချ (ါ) နှင့် ဝိုက်ချ (ာ) စကားလုံးများ',
+    subtitleEn: 'Real words with ါ (G) vs ာ (M) and ေါ vs ော',
+    subtitleMy: 'ခါ ဂါ ငါ ဒါ ပါ ဝါ နှင့် ကာ စာ တာ နာ မာ လာ',
+    introTipEn: 'Keep tall ါ (G) ready for ခ ဂ င ဒ ပ ဝ syllables, and round ာ (M) for the other consonants.',
+    introTipMy: 'ခ ဂ င ဒ ပ ဝ တို့တွင် မောက်ချ ါ (G) နှင့် ပေါ်/ခေါ် ကဲ့သို့ ေါ အသုံးပြုပုံကို ကျွမ်းကျင်အောင် လေ့ကျင့်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ခါ ဂါ ငါ ဒါ ပါ ဝါ ပေါ် ခေါ် ဒေါ် ငေါ် ဝေါ် ကာ စာ တာ နာ မာ လာ သာ',
+      'ငါးပါး ဝါသနာ ဒါန ပေါ်လာ ခေါ်ဆို ငါ့အိမ် ပါဝင် ကာလ တာဝန် နာမည် မာန',
+      'သဘာဝ ဘာသာ လာဘ်လာဘ အာဟာရ ရာသီ စာပေ ဆရာ ထာဝရ အားလပ်'
+    ],
+    starThresholds: FUND_STARS
+  },
+  {
+    id: 'l14d-shift-consonant-sprint',
+    realmId: 'cloud-pagoda',
+    order: 20,
+    titleEn: 'Full Shift Row Mastery',
+    titleMy: 'Shift ဗျည်းအစုံ လျင်မြန်မှု',
+    subtitleEn: 'Smooth opposite-hand Shift transitions in real words',
+    subtitleMy: 'ဆန့်ကျင်ဘက် Shift ခလုတ်များဖြင့် စကားလုံးများ ရိုက်နှိပ်ခြင်း',
+    introTipEn: 'Hold the opposite Shift key lightly and release right after the consonant to avoid stuck shifts.',
+    introTipMy: 'Shift ခလုတ်ကို ဆန့်ကျင်ဘက်လက်ဖြင့် ပေါ့ပါးစွာ ဖိပြီး စာလုံးထွက်သည်နှင့် ချက်ချင်းပြန်လွှတ်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ဒေသ ဓာတ် ဂုဏ် ဉာဏ် ဝါသနာ ရတနာ ဇာတိ ဈေး ယာဉ် ဗဟို',
+      'ရေချိုး ဒီဇင်ဘာ ဓမ္မ ဂီတ ဝန်ထမ်း ရိုးရာ ဇလွန် ယနေ့ ဗုဒ္ဓဟူး ဋီကာ',
+      'ဒေါသ ဂရုဏာ ဉာဏ်ပညာ ဝိဇ္ဇာ ရည်ရွယ်ချက် ဈေးနှုန်း ယဉ်ကျေးမှု ဇနီးမောင်နှံ'
+    ],
+    starThresholds: FUND_STARS
+  },
 
   // ── REALM 3: STARLIGHT SCRIPTORIUM (Medials, Stacking & Rare) ───────────────
   {
     id: 'l15-ya-pint-ra-yit',
     realmId: 'starlight-scriptorium',
-    order: 15,
+    order: 21,
     titleEn: 'Ya-Pint & Ya-Yit Weaving',
     titleMy: 'ယပင့် (ျ) နှင့် ရရစ် (ြ) ယှက်နွယ်ခြင်း',
     subtitleEn: 'ကျ ချ ပျ မျ  •  ကြ ခြ ပြ မြ',
@@ -396,7 +504,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l16-wa-swe-ha-htoe',
     realmId: 'starlight-scriptorium',
-    order: 16,
+    order: 22,
     titleEn: 'Wa-Swe & Ha-Htoe Harmony',
     titleMy: 'ဝဆွဲ (ွ) နှင့် ဟထိုး (ှ) သဟဇာတ',
     subtitleEn: 'ကွ တွ နွ မွ  •  နှ မှ လှ ရှ  •  ကျွ မြှ ပြွ',
@@ -413,7 +521,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l17-asat-finals',
     realmId: 'starlight-scriptorium',
-    order: 17,
+    order: 23,
     titleEn: 'Asat Final Breath',
     titleMy: 'အသတ် (်) အဆုံးသတ် လက်ကွက်များ',
     subtitleEn: 'က် င် စ် ည် တ် န် ပ် မ် ယ်',
@@ -430,7 +538,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l18-tone-order',
     realmId: 'starlight-scriptorium',
-    order: 18,
+    order: 24,
     titleEn: 'Tone Marks in Logical Order',
     titleMy: 'သံတံဆိပ်များ (့ ံ း ဲ) မှန်ကန်သောအစဉ်',
     subtitleEn: 'သေးသေးတင် (ံ)  •  အောက်မြစ် (့)  •  ဝစ္စပေါက် (း)',
@@ -447,7 +555,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l19-virama-stacking',
     realmId: 'starlight-scriptorium',
-    order: 19,
+    order: 25,
     titleEn: 'Pali Stacked Consonants',
     titleMy: 'ပါဠ်ဆင့် စာလုံးဆင့်များ (Shift + F)',
     subtitleEn: 'က္က  တ္တ  ဒ္ဓ  န္ဒ  မ္ဘ  ဋ္ဌ  ဿ',
@@ -464,7 +572,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l20-kinzi-scriptorium',
     realmId: 'starlight-scriptorium',
-    order: 20,
+    order: 26,
     titleEn: 'Kinzi Sky Marks',
     titleMy: 'ကင်းစီး (င်္) ရိုက်နှိပ်နည်း',
     subtitleEn: 'င + ် + ္ + base  →  င်္ဂ  င်္ခ  င်္သ',
@@ -481,7 +589,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l21-independent-vowels',
     realmId: 'starlight-scriptorium',
-    order: 21,
+    order: 27,
     titleEn: 'Independent Vowels & Literary Signs',
     titleMy: 'သီးခြားသရများနှင့် စာပေသင်္ကေတများ',
     subtitleEn: 'ဣ ဤ ဥ ဦ ဧ ဩ ဪ  •  ၌ ၍ ၎ ၏',
@@ -495,12 +603,66 @@ export const LESSONS: LessonDefinition[] = [
     ],
     starThresholds: STACK_STARS
   },
+  {
+    id: 'l21b-triple-medials',
+    realmId: 'starlight-scriptorium',
+    order: 28,
+    titleEn: 'Layered Medial Blends',
+    titleMy: 'မေဒီယယ်အဆင့်တွဲများ',
+    subtitleEn: 'ကျွ  ချွ  ကြွ  ရွှ  လျှ  မြှ  နွှ  +  ေ-first',
+    subtitleMy: 'နှစ်ဆင့်၊ သုံးဆင့် မေဒီယယ်တွဲ စကားလုံးများ',
+    introTipEn: 'Type ေ first, then consonant, then medials in order: ျ/ြ → ွ → ှ (e.g. ရွှေ = ေ + ရ + ွ + ှ).',
+    introTipMy: 'သဝေထိုး ေ ပါပါက အရင်ရိုက်ပြီး မေဒီယယ်များကို ျ/ြ → ွ → ှ အစဉ်အတိုင်း ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ရွှေ မြွေ ကြွေ ကျွေး ချွေး လျှော မျှော် ချွတ် လျှို့ဝှက် ကျွမ်းကျင်',
+      'ကြွက် မြွှာ နွှဲ ပြွတ် ခြွေ မြှင့် လျှောက်လွှာ မျှတ ရွှင်လန်း',
+      'ရွှေတိဂုံ ကျွန်းစု လျှပ်စစ် မျှော်လင့်ချက် မြွေပွေး ကြွယ်ဝ ချွေတာ'
+    ],
+    starThresholds: STACK_STARS
+  },
+  {
+    id: 'l21c-pali-stack-builder',
+    realmId: 'starlight-scriptorium',
+    order: 29,
+    titleEn: 'Temple Pali & Loanwords',
+    titleMy: 'ပါဠ်ဆင့် စကားလုံးတွဲများ',
+    subtitleEn: 'Real-world stacked words with Shift+F (္)',
+    subtitleMy: 'နေ့စဉ်သုံး ပါဠ်ဆင့်နှင့် မွေးစားစကားလုံးများ',
+    introTipEn: 'Stay calm at each Virama (Shift+F). Follow the breakdown strip if a stacked cluster pauses.',
+    introTipMy: 'ပါဠ်ဆင့် ္ (Shift+F) ရိုက်ပြီးတိုင်း အောက်ဗျည်းကို သေချာစွာ ဆက်ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'မေတ္တာ သစ္စာ ဗုဒ္ဓ ဓမ္မ ဒုက္ခ ကမ္ဘာ သတ္တဝါ ဆန္ဒ ဘဏ္ဍာ အဓိပ္ပာယ်',
+      'ဥက္ကဋ္ဌ ပြဿနာ မန္တလေး စက္ကန့် စက္ကူ ပညာသိပ္ပံ ဝိဇ္ဇာ သတ္တိ ဣဋ္ဌာရုံ',
+      'မင်္ဂလာသတင်း ကမ္ဘာကြီး ဗိသုကာ ဒုက္ခသည် အတ္ထုပ္ပတ္တိ သဒ္ဓါ ဥပဒေသ'
+    ],
+    starThresholds: STACK_STARS
+  },
+  {
+    id: 'l21d-kinzi-and-tones',
+    realmId: 'starlight-scriptorium',
+    order: 30,
+    titleEn: 'Kinzi, ်→့ & ံ→ု Precision',
+    titleMy: 'ကင်းစီး၊ အသတ်အောက်မြစ်နှင့် သေးသေးတင်',
+    subtitleEn: 'င်္ဂ  င်္ခ  င်္ဘ  •  င့်  န့်  ည့်  •  သုံး  ပြုံး  လုံး',
+    subtitleMy: 'ကင်းစီးနှင့် နေ့စဉ်သုံး သံတံဆိပ်အစဉ် လေ့ကျင့်မှု',
+    introTipEn: 'Bring all three rules together: Kinzi (င+်+္), ် before ့ (ဖြင့်/န့်), and ံ before ု (သုံး/ပြုံး).',
+    introTipMy: 'ကင်းစီး (င+်+္)၊ အသတ်အောက်မြစ် (် → ့) နှင့် သေးသေးတင်တစ်ချောင်းငင် (ံ → ု) တို့ကို စုစည်းလေ့ကျင့်ပါ။',
+    newKeys: [],
+    exercises: [
+      'မင်္ဂလာပါ အင်္ဂါ သင်္ဘော သင်္ကြန် သင်္ခန်းစာ လင်္ကာ အင်္ကျီ သင်္ချာ',
+      'ဖြင့် နှင့် အဆင့် လွင့် စက္ကန့် ကြည့် ထည့် လှည့် ကိုယ့် ယ့်',
+      'သုံး လုံး ပုံး ဆုံး ပြုံး အားလုံး ပုံပြင် စိတ်ချမ်းသာမှုဖြင့် ပြုံးရွှင်ပါ'
+    ],
+    starThresholds: STACK_STARS
+  },
 
   // ── REALM 4: LANTERN VILLAGE COURTYARD (Words & Phrases) ───────────────────
   {
     id: 'l22-digits-punctuation',
     realmId: 'lantern-village',
-    order: 22,
+    order: 31,
     titleEn: 'Lantern Digits & Pause Marks',
     titleMy: 'မြန်မာဂဏန်းများနှင့် ပုဒ်ဖြတ်ပုဒ်ရပ်',
     subtitleEn: '၁ ၂ ၃ ၄ ၅ ၆ ၇ ၈ ၉ ၀  •  ၊  ။',
@@ -517,7 +679,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l23-everyday-words',
     realmId: 'lantern-village',
-    order: 23,
+    order: 32,
     titleEn: 'Courtyard Everyday Words',
     titleMy: 'နေ့စဉ်သုံး အခြေခံစကားလုံးများ',
     subtitleEn: 'High-frequency nouns & calm daily words',
@@ -534,7 +696,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l24-compound-verbs',
     realmId: 'lantern-village',
-    order: 24,
+    order: 33,
     titleEn: 'Action & Kindness Verbs',
     titleMy: 'ကြိယာနှင့် ကြင်နာမှု စကားလုံးများ',
     subtitleEn: 'Expressive Burmese verb pairs',
@@ -551,7 +713,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l25-warm-greetings',
     realmId: 'lantern-village',
-    order: 25,
+    order: 34,
     titleEn: 'Warm Village Greetings',
     titleMy: 'နွေးထွေးသော နှုတ်ဆက်စကားများ',
     subtitleEn: 'Polite everyday Myanmar conversations',
@@ -568,7 +730,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l26-nature-phrases',
     realmId: 'lantern-village',
-    order: 26,
+    order: 35,
     titleEn: 'Garden & Lantern Phrases',
     titleMy: 'ဥယျာဉ်နှင့် မီးပုံးရောင် စာစုများ',
     subtitleEn: 'Descriptive phrases with rich medials',
@@ -585,7 +747,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l27-short-dialogues',
     realmId: 'lantern-village',
-    order: 27,
+    order: 36,
     titleEn: 'Courtyard Tea Dialogues',
     titleMy: 'လက်ဖက်ရည်ဝိုင်း စကားစမြည်',
     subtitleEn: 'Natural multi-clause Burmese sentences',
@@ -599,12 +761,66 @@ export const LESSONS: LessonDefinition[] = [
     ],
     starThresholds: WORD_STARS
   },
+  {
+    id: 'l27b-food-market-phrases',
+    realmId: 'lantern-village',
+    order: 37,
+    titleEn: 'Market & Kitchen Expressions',
+    titleMy: 'ဈေးနှင့် မီးဖိုချောင်သုံး စကားများ',
+    subtitleEn: 'Local dishes, quantities, and polite market talk',
+    subtitleMy: 'မြန်မာအစားအစာ၊ ဈေးနှုန်းနှင့် နေ့စဉ်အသုံးအနှုန်းများ',
+    introTipEn: 'Mix food vocabulary smoothly with Myanmar digits and commas (၊) for natural cadence.',
+    introTipMy: 'အစားအစာအမည်များ၊ ဂဏန်းများနှင့် ပုဒ်ကလေး (၊) တို့ကို ချောမွေ့စွာ တွဲဖက်ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'မုန့်ဟင်းခါး လက်ဖက်သုပ် ထမင်းကြော် အုန်းနို့ခေါက်ဆွဲ ရေနွေးကြမ်း ကော်ဖီ ချိုဆိမ့်',
+      'ဒီနေ့ မနက်ခင်း ဈေးမှာ ဟင်းသီးဟင်းရွက် ၂ ပိဿာ၊ ငှက်ပျောသီး ၁ ဖီး နှင့် မုန့်ဟင်းခါး ၃ ပွဲ ဝယ်ခဲ့ပါတယ်။',
+      'အန်တီ၊ မုန့်ဟင်းခါး တစ်ပွဲကို ဘယ်လောက်လဲ။ အကြော်စုံလေးနဲ့ ပဲကြော်ပါ ထည့်ပေးပါနော်။ ကျေးဇူးတင်ပါတယ်။'
+    ],
+    starThresholds: WORD_STARS
+  },
+  {
+    id: 'l27c-time-weather-travel',
+    realmId: 'lantern-village',
+    order: 38,
+    titleEn: 'Time, Weather & Travel',
+    titleMy: 'အချိန်၊ ရာသီဥတုနှင့် ခရီးသွားစကားစုများ',
+    subtitleEn: 'Seasons, schedules, places, and directions',
+    subtitleMy: 'ရာသီဥတု၊ မြို့အမည်များနှင့် ခရီးသွားမှတ်တမ်းများ',
+    introTipEn: 'Keep eyes scanning ahead for place names and dates so your hand flows without hesitating.',
+    introTipMy: 'နေရာအမည်၊ ရက်စွဲနှင့် အချိန်များကို ကြိုတင်ဖတ်ရှုရင်း ချောမွေ့စွာ ရိုက်နှိပ်ပါ။',
+    newKeys: [],
+    exercises: [
+      'နွေရာသီ မိုးရာသီ ဆောင်းရာသီ မနက်ခင်း နေ့လယ် ညနေခင်း ဘတ်စ်ကား ရထား လေယာဉ်',
+      'ရန်ကုန် မန္တလေး ပုဂံ အင်းလေး တောင်ကြီး ပြင်ဦးလွင် ငပလီ မော်လမြိုင် ပဲခူး',
+      'မနက် ၆ နာရီ ၃၀ မိနစ်မှာ ကားထွက်ပါမည်။ ဆောင်းရာသီမို့ အနွေးထည်လေး ယူဆောင်သွားရန် မမေ့ပါနှင့်။'
+    ],
+    starThresholds: WORD_STARS
+  },
+  {
+    id: 'l27d-courtyard-connectors',
+    realmId: 'lantern-village',
+    order: 39,
+    titleEn: 'Fluid Clause Connectors',
+    titleMy: 'ဝါကျဆက်စကားလုံးများဖြင့် ချောမွေ့စွာရိုက်ခြင်း',
+    subtitleEn: 'ဖြင့်  နှင့်  ဒါကြောင့်  သို့သော်  အတွက်  အပြင်',
+    subtitleMy: 'ဝါကျများကို ဆက်စပ်ပေးသော စကားလုံးများ',
+    introTipEn: 'Connectors show up in nearly every sentence—build effortless speed on ဖြင့်, နှင့်, and အတွက်.',
+    introTipMy: 'ဝါကျတိုင်းနီးပါးတွင် ပါဝင်သော ဖြင့်၊ နှင့်၊ ဒါကြောင့်၊ သို့သော် တို့ကို ကျွမ်းကျင်အောင် လေ့ကျင့်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ဖြင့် နှင့် ဒါကြောင့် ဒါပေမဲ့ ထို့ကြောင့် သို့သော် အတွက် အပြင် အကြောင်း အနေဖြင့်',
+      'နေ့စဉ် လေ့ကျင့်မှုဖြင့် တိကျမှု တိုးတက်လာမည်။ သို့သော် အမြန်နှုန်းထက် မှန်ကန်မှုကို အရင်ဦးစားပေးသင့်သည်။',
+      'မိတ်ဆွေများနှင့် အတူ စာလေ့လာခြင်းသည် ပျော်ရွှင်စရာကောင်းသည့်အပြင် စိတ်အားထက်သန်မှုကိုလည်း ပိုမိုဖြစ်စေပါသည်။'
+    ],
+    starThresholds: WORD_STARS
+  },
 
   // ── REALM 5: MOONLIT GARDEN PAVILION (Advanced Mastery) ─────────────────────
   {
     id: 'l28-proverbs',
     realmId: 'moonlit-pavilion',
-    order: 28,
+    order: 40,
     titleEn: 'Wisdom of Proverbs',
     titleMy: 'မြန်မာ့ပညာရှိ စကားပုံများ',
     subtitleEn: 'Timeless proverbs packed with tricky clusters',
@@ -621,7 +837,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l29-formal-prose',
     realmId: 'moonlit-pavilion',
-    order: 29,
+    order: 41,
     titleEn: 'Pavilion Formal Prose',
     titleMy: 'တရားဝင် စာပေနှင့် သတင်းစာပိုဒ်',
     subtitleEn: 'Literary markers (၏ ၍ ၌ ၎င်း) in full sentences',
@@ -638,7 +854,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l30-numbers-reports',
     realmId: 'moonlit-pavilion',
-    order: 30,
+    order: 42,
     titleEn: 'Reports, Dates & Figures',
     titleMy: 'အစီရင်ခံစာ၊ ရက်စွဲနှင့် ကိန်းဂဏန်းများ',
     subtitleEn: 'Digits, percentages, parentheses, and dates',
@@ -655,7 +871,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l31-endurance-garden',
     realmId: 'moonlit-pavilion',
-    order: 31,
+    order: 43,
     titleEn: 'Moonlit Endurance Scroll',
     titleMy: 'လရောင် ရှည်လျားစာပိုဒ် လေ့ကျင့်ခန်း',
     subtitleEn: 'Sustained focus & calm accuracy across a full paragraph',
@@ -671,7 +887,7 @@ export const LESSONS: LessonDefinition[] = [
   {
     id: 'l32-grand-mastery',
     realmId: 'moonlit-pavilion',
-    order: 32,
+    order: 44,
     titleEn: 'Grand Lotus Mastery Trial',
     titleMy: 'ကြာပန်း နောက်ဆုံးအဆင့် ကျွမ်းကျင်မှုစာမေးပွဲ',
     subtitleEn: 'Stacked conjuncts, Kinzi, proverbs, digits & poetic prose',
@@ -681,6 +897,60 @@ export const LESSONS: LessonDefinition[] = [
     newKeys: [],
     exercises: [
       'မင်္ဂလာပါ။ ဤနောက်ဆုံးစာပိုဒ်သည် မြန်မာယူနီကုဒ် လက်ကွက်၏ ဗျည်း၊ သရ၊ မေဒီယယ်၊ အသတ်၊ ပါဠ်ဆင့် (မေတ္တာ၊ သစ္စာ၊ ကမ္ဘာ၊ ဓမ္မ) နှင့် ကင်းစီး (အင်္ဂါ၊ သင်္ကြန်) အားလုံးကို စုစည်းထား၏။ ၂၀၂၆ ခုနှစ်တွင် ပညာဗဟုသုတများကို မျှဝေရင်း ၉၈% တိကျမှုဖြင့် အောင်မြင်စွာ ရိုက်နှိပ်နိုင်ပါစေကြောင်း ဆုမွန်ကောင်း တောင်းလိုက်ပါသည်။'
+    ],
+    starThresholds: ADV_STARS
+  },
+  {
+    id: 'l32b-office-correspondence',
+    realmId: 'moonlit-pavilion',
+    order: 45,
+    titleEn: 'Formal Office Correspondence',
+    titleMy: 'ရုံးသုံးစာပေနှင့် အစည်းအဝေးမှတ်တမ်း',
+    subtitleEn: 'Polite letters, notices, dates, and formal closures',
+    subtitleMy: 'တရားဝင် ရုံးစာနှင့် အကြောင်းကြားစာပုံစံများ',
+    introTipEn: 'Maintain crisp accuracy on literary endings (အပ်ပါသည်၊ ရှိပါသည်၊ ၏၊ ၌၊ ၍) for office exams.',
+    introTipMy: 'ရုံးသုံးစာပေနှင့် အစည်းအဝေးမှတ်တမ်းများတွင် မှန်ကန်သော သတ်ပုံနှင့် ပုဒ်ဖြတ်များကို အာရုံစိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'လေးစားအပ်ပါသော အဖွဲ့ဝင်များခင်ဗျာ။ လာမည့် ၂၀၂၆ ခုနှစ်၊ ၁၂ လပိုင်း ၂၈ ရက်နေ့ နံနက် ၉ နာရီတွင် လစဉ်အစည်းအဝေးကို ကျင်းပပြုလုပ်မည် ဖြစ်ပါကြောင်း အကြောင်းကြားအပ်ပါသည်။',
+      'တင်ပြလာသော စီမံကိန်းအစီရင်ခံစာကို သေချာစွာ စိစစ်ပြီးနောက် လိုအပ်သည့် အချက်အလက်များကို ဖြည့်စွက်၍ သောကြာနေ့ ညနေ ၄ နာရီမတိုင်မီ ပြန်လည်ပေးပို့ပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။',
+      'အချိန်မီ ပူးပေါင်းဆောင်ရွက်ပေးကြသော လုပ်ဖော်ကိုင်ဖက်များအားလုံးကို ကျေးဇူးအထူးတင်ရှိပါသည်။ လေးစားစွာဖြင့်၊ စီမံခန့်ခွဲရေးဌာန။'
+    ],
+    starThresholds: ADV_STARS
+  },
+  {
+    id: 'l32c-tech-unicode-essay',
+    realmId: 'moonlit-pavilion',
+    order: 46,
+    titleEn: 'Technology & Unicode Fluency',
+    titleMy: 'နည်းပညာနှင့် ယူနီကုဒ် ဆောင်းပါး',
+    subtitleEn: 'Modern software & digital literacy in Myanmar prose',
+    subtitleMy: 'ကွန်ပျူတာ၊ အင်တာနက်နှင့် ဒစ်ဂျစ်တယ်စနစ်ဆိုင်ရာ စာပိုဒ်',
+    introTipEn: 'Practice typing modern loanwords and multi-clause explanations smoothly without pausing.',
+    introTipMy: 'ခေတ်သစ်နည်းပညာ စကားလုံးများနှင့် ရှင်းလင်းချက် စာကြောင်းရှည်များကို စည်းချက်မှန်မှန် ရိုက်ပါ။',
+    newKeys: [],
+    exercises: [
+      'မြန်မာယူနီကုဒ်စနစ်ကို အသုံးပြုခြင်းဖြင့် မိုဘိုင်းဖုန်းများနှင့် ကွန်ပျူတာများအကြား စာသားအချက်အလက်များကို အမှားအယွင်းမရှိဘဲ အပြန်အလှန် မျှဝေနိုင်ပါသည်။',
+      'အင်တာနက်ပေါ်တွင် အချက်အလက်ရှာဖွေခြင်း၊ စာရွက်စာတမ်းများ စီမံခန့်ခွဲခြင်းနှင့် အွန်လိုင်းပညာသင်ကြားရေး လုပ်ငန်းစဉ်များ၌ စံချိန်မီ ယူနီကုဒ်သည် အခြေခံအကျဆုံး အုတ်မြစ်တစ်ခု ဖြစ်၏။',
+      'စာရိုက်လေ့ကျင့်သည့်အခါ အမှားနည်းပြီး တိကျမှန်ကန်သော အလေ့အကျင့်ကို တည်ဆောက်ထားပါက နည်းပညာဆိုင်ရာ အလုပ်တာဝန်များကို မြန်ဆန်ထိရောက်စွာ ဆောင်ရွက်နိုင်မည် ဖြစ်ပါသည်။'
+    ],
+    starThresholds: ADV_STARS
+  },
+  {
+    id: 'l32d-golden-poems-marathon',
+    realmId: 'moonlit-pavilion',
+    order: 47,
+    titleEn: 'Golden Verse & Grand Marathon',
+    titleMy: 'ရွှေရောင်ကဗျာနှင့် ခရီးရှည်စမ်းသပ်ချက်',
+    subtitleEn: 'Poetic rhythm, independent vowels, stacked words & endurance',
+    subtitleMy: 'အလင်္ကာစာပေ၊ သီးခြားသရနှင့် ရှည်လျားစာပိုဒ် စမ်းသပ်ချက်',
+    introTipEn: 'Relax your shoulders, keep your breathing steady, and celebrate how effortlessly your fingers glide now.',
+    introTipMy: 'ပခုံးနှင့် လက်ကောက်ဝတ်များကို ဖြေလျှော့ပြီး အေးချမ်းစွာဖြင့် ခရီးရှည်စမ်းသပ်ချက်ကို အောင်မြင်စွာ ရိုက်နှိပ်ပါ။',
+    newKeys: [],
+    exercises: [
+      'ဤလောက၌ ပညာဟူသည် မှောင်မိုက်သော ညချမ်းတွင် လင်းလက်နေသည့် ကြယ်တာရာနှင့် တူ၏။ ဥပမာအားဖြင့် နေ့စဉ် ကြိုးစားအားထုတ်မှုဖြင့် စုဆောင်းထားသော အသိဉာဏ်သည် မည်သူမျှ ခိုးယူ၍ မရနိုင်သော ရတနာပေတည်း။',
+      'ဧည့်သည်တော်များ ရောက်ရှိလာချိန်ဝယ် ဥယျာဉ်ထဲရှိ ကြာပန်းဖြူဖြူလေးများသည် လေညင်းနှင့်အတူ သင်းပျံ့သော ရနံ့များကို ဖြန့်ဝေပေးနေကြသည်။ ဩဘာသံများနှင့်အတူ မေတ္တာ၊ ကရုဏာနှင့် သစ္စာတရားများ ထွန်းကားပါစေ။',
+      'အောင်မြင်မှုခရီးရှည်ကြီးကို ခြေလှမ်းတစ်လှမ်းချင်းစီဖြင့် စတင်ကြပါသည်။ မည်မျှပင် ခက်ခဲစေကာမူ စိတ်ရှည်သည်းခံခြင်း၊ ဇွဲလုံ့လရှိခြင်းနှင့် မိမိကိုယ်ကို ယုံကြည်ခြင်းတို့ဖြင့် ဆက်လက်လျှောက်လှမ်းပါက ၂၀၂၆ ခုနှစ်နှင့် အနာဂတ်ကာလများတွင် အမြင့်ဆုံးသော ပန်းတိုင်သို့ မုချရောက်ရှိမည် ဖြစ်ပါသည်။'
     ],
     starThresholds: ADV_STARS
   }

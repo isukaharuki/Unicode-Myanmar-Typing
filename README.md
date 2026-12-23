@@ -4,7 +4,7 @@ A calm, soft-fantasy Windows desktop app for practicing **Myanmar (Unicode)** to
 
 ## Features
 
-- **5 Themed Realms / 32 Progressive Levels** (`Basic → Fundamentals → Medials & Stacking → Words & Phrases → Advanced Mastery`) with star-based unlocks and a **Free Explore** toggle
+- **5 Themed Realms / 47 Progressive Levels** (`Basic → Fundamentals → Medials & Stacking → Words & Phrases → Advanced Mastery`) with star-based unlocks and a **Free Explore** toggle
 - **Dual Myanmar Keyboard Layouts**:
   - **Pyidaungsu / Myanmar3 (Logical Unicode)** — primary layout covering all 34 consonants, `ဿ`, independent vowels, signs, medials, dependent vowels, tones, Asat (`်` on `F`), Virama (`္` on `Shift+F`), Kinzi (`င + ် + ္`), digits (`၀–၉`), and punctuation (`၊ ။`)
   - **Windows Myanmar (Visual Order)** — buffers leading visual signs (`ေ`, `ြ`) typed before consonants and reorders them cleanly to logical Unicode

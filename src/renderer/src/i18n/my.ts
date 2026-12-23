@@ -210,7 +210,7 @@ export const my: TranslationDict = {
     copiedToast: 'Clipboard သို့ ကူးယူပြီးပါပြီ:',
     openLinkError: 'လင့်ခ်ဖွင့်၍ မရပါ:',
     highlightsHeading: 'အက်ပ်၏ အဓိကအင်္ဂါရပ်များ',
-    highlightRealmsTitle: 'နယ်ပယ် ၅ ခု · အဆင့် ၃၂ ခု',
+    highlightRealmsTitle: 'နယ်ပယ် ၅ ခု · အဆင့် ၄၇ ခု',
     highlightRealmsDesc: 'အခြေခံမှ အဆင့်မြင့်အထိ အဆင့်လိုက် သင်ခန်းစာများနှင့် လွတ်လပ်စွာလေ့ကျင့်မှု။',
     highlightLayoutsTitle: 'မြန်မာလက်ကွက် နှစ်မျိုး',
     highlightLayoutsDesc: 'Pyidaungsu / Myanmar3 (ေ-ရှေ့) နှင့် Windows Visual Order ပံ့ပိုးမှု။',

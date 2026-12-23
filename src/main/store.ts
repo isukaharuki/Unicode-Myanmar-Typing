@@ -91,6 +91,17 @@ function validateStoreShape(raw: unknown): raw is StoreData {
   );
 }
 
+function mergeMissingStarterParagraphs(existing: CustomParagraph[]): CustomParagraph[] {
+  const existingIds = new Set(existing.map((p) => p.id));
+  const now = new Date().toISOString();
+  const missing = STARTER_CUSTOM_PARAGRAPHS.filter((p) => !existingIds.has(p.id)).map((p) => ({
+    ...p,
+    createdAt: now,
+    updatedAt: now
+  }));
+  return missing.length > 0 ? [...existing, ...missing] : existing;
+}
+
 function normalizeStore(data: StoreData): StoreData {
   const profiles = data.profiles.map((p) => ({
     ...p,
@@ -104,9 +115,9 @@ function normalizeStore(data: StoreData): StoreData {
       ? {
           lessons: existing.lessons ?? {},
           sessions: Array.isArray(existing.sessions) ? existing.sessions : [],
-          customParagraphs: Array.isArray(existing.customParagraphs)
-            ? existing.customParagraphs
-            : [],
+          customParagraphs: mergeMissingStarterParagraphs(
+            Array.isArray(existing.customParagraphs) ? existing.customParagraphs : []
+          ),
           weakKeys: existing.weakKeys ?? {},
           totalKeystrokes: Number(existing.totalKeystrokes ?? 0),
           totalMinutes: Number(existing.totalMinutes ?? 0),
