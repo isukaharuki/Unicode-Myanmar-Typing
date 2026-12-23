@@ -1,6 +1,7 @@
 import type { CustomSessionMode, WeakKeyStat } from '@shared/types';
 import {
   getCharMeta,
+  isMyanmarCombiningMark,
   normalizeTargetText,
   reorderClusterForTypingOrder,
   segmentMyanmarSyllables,
@@ -16,6 +17,8 @@ export interface SyllableRenderState {
   state: SyllableStateKind;
   hasMismatch: boolean;
   typedSlice: string;
+  typedDisplay: string;
+  remainingDisplay: string;
   isFullyTyped: boolean;
 }
 
@@ -60,6 +63,7 @@ export interface TypingSessionState {
   targetChars: string[];
   syllables: SyllableCluster[];
   typedChars: string[];
+  pendingErrorChar: string | null;
   status: SessionStatus;
   startedAt: number | null;
   pausedAt: number | null;
@@ -123,6 +127,7 @@ export function createTypingSession(
     targetChars,
     syllables: typingSyllables,
     typedChars: [],
+    pendingErrorChar: null,
     status: 'idle',
     startedAt: null,
     pausedAt: null,
@@ -141,8 +146,8 @@ export function createTypingSession(
 }
 
 /**
- * Pure Free-flow commit: ALWAYS appends every code point to `typedChars`.
- * Never blocks progression on errors; records exact hits/misses for analytics.
+ * Stop-on-error commit: advances `typedChars` only when the key matches the expected code point.
+ * On a mismatch, sets `pendingErrorChar` and keeps the cursor stuck until corrected or cleared via Backspace.
  */
 export function commitSessionOutput(
   state: TypingSessionState,
@@ -169,6 +174,7 @@ export function commitSessionOutput(
 
   const incoming = Array.from(output);
   const typedChars = [...state.typedChars];
+  let pendingErrorChar = state.pendingErrorChar;
   let totalKeystrokes = state.totalKeystrokes;
   let mistakeKeystrokes = state.mistakeKeystrokes;
   let combo = state.combo;
@@ -182,11 +188,12 @@ export function commitSessionOutput(
 
     const idx = typedChars.length;
     const expected = state.targetChars[idx];
-    typedChars.push(ch);
     totalKeystrokes += 1;
 
     const prevDelta = weakKeyDeltas[expected] ?? { hits: 0, misses: 0 };
     if (ch === expected) {
+      pendingErrorChar = null;
+      typedChars.push(ch);
       combo += 1;
       if (combo > maxCombo) maxCombo = combo;
       if (combo === 10 || combo === 25 || combo === 50 || (combo > 50 && combo % 50 === 0)) {
@@ -194,10 +201,12 @@ export function commitSessionOutput(
       }
       weakKeyDeltas[expected] = { hits: prevDelta.hits + 1, misses: prevDelta.misses };
     } else {
+      pendingErrorChar = ch;
       hadError = true;
       mistakeKeystrokes += 1;
       combo = 0;
       weakKeyDeltas[expected] = { hits: prevDelta.hits, misses: prevDelta.misses + 1 };
+      break;
     }
   }
 
@@ -210,6 +219,7 @@ export function commitSessionOutput(
     nextState: {
       ...state,
       typedChars,
+      pendingErrorChar: completed ? null : pendingErrorChar,
       status: completed ? 'completed' : status,
       startedAt,
       pausedAt,
@@ -228,7 +238,17 @@ export function commitSessionOutput(
 }
 
 export function applySessionBackspace(state: TypingSessionState): TypingSessionState {
-  if (state.status === 'completed' || state.typedChars.length === 0) {
+  if (state.status === 'completed') {
+    return state;
+  }
+  if (state.pendingErrorChar !== null) {
+    return {
+      ...state,
+      pendingErrorChar: null,
+      backspaceCount: state.backspaceCount + 1
+    };
+  }
+  if (state.typedChars.length === 0) {
     return state;
   }
   return {
@@ -262,9 +282,46 @@ export function getActiveSyllableIndex(state: TypingSessionState): number {
   return state.syllables.length - 1;
 }
 
+function formatClusterFragment(chars: string[]): string {
+  if (chars.length === 0) return '';
+  const hasBase = chars.some((ch) => !isMyanmarCombiningMark(ch));
+  if (!hasBase) {
+    return chars.map((ch) => `\u25CC${ch}`).join('');
+  }
+  return isMyanmarCombiningMark(chars[0]) ? `\u25CC${chars.join('')}` : chars.join('');
+}
+
+function splitPartialClusterForDisplay(
+  canonicalClusterText: string,
+  typedInOrder: string[]
+): { typedDisplay: string; remainingDisplay: string } {
+  const remainingCounts = new Map<string, number>();
+  for (const ch of typedInOrder) {
+    remainingCounts.set(ch, (remainingCounts.get(ch) ?? 0) + 1);
+  }
+
+  const typedCanonical: string[] = [];
+  const untypedCanonical: string[] = [];
+
+  for (const ch of Array.from(canonicalClusterText)) {
+    const count = remainingCounts.get(ch) ?? 0;
+    if (count > 0) {
+      remainingCounts.set(ch, count - 1);
+      typedCanonical.push(ch);
+    } else {
+      untypedCanonical.push(ch);
+    }
+  }
+
+  return {
+    typedDisplay: formatClusterFragment(typedCanonical),
+    remainingDisplay: formatClusterFragment(untypedCanonical)
+  };
+}
+
 /**
- * Computes shaping-safe visual state per syllable cluster.
- * Every syllable cluster stays intact in the DOM so Myanmar OpenType ligatures never detach!
+ * Computes per-keystroke visual state per syllable cluster while keeping shaped Myanmar glyphs intact
+ * for completed and pending parts (e.g. သ -> သည + ◌် -> သည်).
  */
 export function computeSyllableStates(state: TypingSessionState): SyllableRenderState[] {
   const cursor = state.typedChars.length;
@@ -273,40 +330,53 @@ export function computeSyllableStates(state: TypingSessionState): SyllableRender
   return state.syllables.map((cluster, idx) => {
     const isFullyTyped = cursor >= cluster.end;
     const isPartiallyTyped = cursor > cluster.start && cursor < cluster.end;
-    let hasMismatch = false;
+    const isCurrentActive = idx === activeIdx && cursor < state.targetChars.length;
+    const hasMismatch = isCurrentActive && state.pendingErrorChar !== null;
 
-    const typedEnd = Math.min(cursor, cluster.end);
-    for (let i = cluster.start; i < typedEnd; i += 1) {
-      if (state.typedChars[i] !== state.targetChars[i]) {
-        hasMismatch = true;
-        break;
-      }
+    if (isFullyTyped) {
+      return {
+        cluster,
+        state: 'correct',
+        hasMismatch: false,
+        typedSlice: state.typedChars.slice(cluster.start, cluster.end).join(''),
+        typedDisplay: cluster.text,
+        remainingDisplay: '',
+        isFullyTyped: true
+      };
     }
 
-    let visualState: SyllableStateKind = 'pending';
-    if (hasMismatch) {
-      visualState = 'error';
-    } else if (isFullyTyped) {
-      visualState = 'correct';
-    } else if (idx === activeIdx && cursor < state.targetChars.length) {
-      visualState = 'active';
-    } else if (isPartiallyTyped) {
-      visualState = 'active';
+    if (isPartiallyTyped) {
+      const typedSliceChars = state.typedChars.slice(cluster.start, cursor);
+      const { typedDisplay, remainingDisplay } = splitPartialClusterForDisplay(
+        cluster.text,
+        typedSliceChars
+      );
+      return {
+        cluster,
+        state: hasMismatch ? 'error' : 'active',
+        hasMismatch,
+        typedSlice: typedSliceChars.join(''),
+        typedDisplay,
+        remainingDisplay,
+        isFullyTyped: false
+      };
     }
 
     return {
       cluster,
-      state: visualState,
+      state: hasMismatch ? 'error' : isCurrentActive ? 'active' : 'pending',
       hasMismatch,
-      typedSlice: state.typedChars.slice(cluster.start, typedEnd).join(''),
-      isFullyTyped
+      typedSlice: '',
+      typedDisplay: '',
+      remainingDisplay: cluster.text,
+      isFullyTyped: false
     };
   });
 }
 
 /**
  * Computes per-code-point chips inside the active syllable cluster so learners see exact
- * logical Unicode sequence and pinpoint any mistyped combining mark in Free-flow mode.
+ * logical Unicode sequence and any mistyped key holding the cursor in place.
  */
 export function computeActiveSyllableBreakdown(state: TypingSessionState): BreakdownChip[] {
   const activeIdx = getActiveSyllableIndex(state);
@@ -323,15 +393,16 @@ export function computeActiveSyllableBreakdown(state: TypingSessionState): Break
     let displayActual: string | undefined;
 
     if (i < cursor) {
+      status = 'matched';
       actualChar = state.typedChars[i];
-      if (actualChar === expected) {
-        status = 'matched';
-      } else {
-        status = 'wrong';
-        displayActual = getCharMeta(actualChar).display;
-      }
     } else if (i === cursor && state.status !== 'completed') {
-      status = 'cursor';
+      if (state.pendingErrorChar !== null) {
+        status = 'wrong';
+        actualChar = state.pendingErrorChar;
+        displayActual = getCharMeta(state.pendingErrorChar).display;
+      } else {
+        status = 'cursor';
+      }
     }
 
     chips.push({
@@ -367,23 +438,12 @@ export function computeSessionMetrics(
       ? Math.max(0, referenceNow - state.startedAt - state.accumulatedPauseMs)
       : 0;
 
-  let correctChars = 0;
-  let uncorrectedErrors = 0;
-  for (let i = 0; i < state.typedChars.length; i += 1) {
-    if (state.typedChars[i] === state.targetChars[i]) {
-      correctChars += 1;
-    } else {
-      uncorrectedErrors += 1;
-    }
-  }
+  const correctChars = state.typedChars.length;
+  const uncorrectedErrors = state.pendingErrorChar !== null ? 1 : 0;
 
-  const completedCorrectSyllables = state.syllables.filter((s) => {
-    if (s.isWhitespace || state.typedChars.length < s.end) return false;
-    for (let i = s.start; i < s.end; i += 1) {
-      if (state.typedChars[i] !== state.targetChars[i]) return false;
-    }
-    return true;
-  }).length;
+  const completedCorrectSyllables = state.syllables.filter(
+    (s) => !s.isWhitespace && state.typedChars.length >= s.end
+  ).length;
 
   const minutes = Math.max(elapsedMs / 60000, 1 / 60); // avoid Infinity during first second
   const showSpeed = elapsedMs >= 400 && state.typedChars.length > 0;

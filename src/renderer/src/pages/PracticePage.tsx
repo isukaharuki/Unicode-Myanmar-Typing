@@ -29,6 +29,7 @@ import {
 } from '@/engine/typingSession';
 import { VirtualInputMapper } from '@/engine/inputMapper';
 import { findKeyForChar, getLayout } from '@/engine/keymaps';
+import { getCharMeta } from '@/engine/myanmarUnicode';
 import { audioEngine } from '@/engine/audioEngine';
 import { useTranslations } from '@/i18n';
 import { BreakdownStrip } from '@/components/BreakdownStrip';
@@ -101,6 +102,8 @@ export const PracticePage: React.FC = () => {
   const [imeFocused, setImeFocused] = useState(false);
 
   const mapperRef = useRef<VirtualInputMapper>(new VirtualInputMapper(settings.layoutId));
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
   const savedCompletionRef = useRef(false);
   const activeClusterRef = useRef<HTMLSpanElement | null>(null);
   const imeInputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -363,27 +366,48 @@ export const PracticePage: React.FC = () => {
     triggerFlash
   ]);
 
-  // OS IME Mode input handler (reads committed Unicode diff safely)
+  // OS IME Mode input handler (reads committed Unicode diff and keeps input synchronized on errors)
   const handleImeInput = (e: React.FormEvent<HTMLTextAreaElement>): void => {
-    const val = e.currentTarget.value;
+    const nativeEvent = e.nativeEvent as InputEvent;
+    const textarea = e.currentTarget;
+    const val = textarea.value;
     const prev = imePrevValueRef.current;
-    imePrevValueRef.current = val;
 
-    if (session.status === 'completed') return;
+    if (sessionRef.current.status === 'completed') return;
+    if (nativeEvent.isComposing) return;
 
     if (val.length > prev.length) {
       const added = val.slice(prev.length);
-      commitText(added);
+      const now = Date.now();
+      setNowTick(now);
+      const res = commitSessionOutput(sessionRef.current, added, now);
+      if (res.hadError) {
+        audioEngine.playMistakeThud();
+      } else {
+        audioEngine.playKeyChime();
+        if (res.comboMilestone) {
+          audioEngine.playComboSparkle();
+        }
+      }
+      sessionRef.current = res.nextState;
+      setSession(res.nextState);
+      const synced = res.nextState.typedChars.join('') + (res.nextState.pendingErrorChar ?? '');
+      textarea.value = synced;
+      imePrevValueRef.current = synced;
     } else if (val.length < prev.length) {
       const deletedCount = Array.from(prev).length - Array.from(val).length;
       audioEngine.playBackspace();
-      setSession((s) => {
-        let next = s;
-        for (let i = 0; i < Math.max(1, deletedCount); i += 1) {
-          next = applySessionBackspace(next);
-        }
-        return next;
-      });
+      let next = sessionRef.current;
+      for (let i = 0; i < Math.max(1, deletedCount); i += 1) {
+        next = applySessionBackspace(next);
+      }
+      sessionRef.current = next;
+      setSession(next);
+      const synced = next.typedChars.join('') + (next.pendingErrorChar ?? '');
+      textarea.value = synced;
+      imePrevValueRef.current = synced;
+    } else {
+      imePrevValueRef.current = val;
     }
   };
 
@@ -562,7 +586,7 @@ export const PracticePage: React.FC = () => {
         />
       </div>
 
-      {/* Intact-Syllable Free-Flow Typing Canvas */}
+      {/* Per-Keystroke Stop-on-Error Typing Canvas */}
       <div
         onClick={() => {
           if (settings.inputMode === 'os-ime') {
@@ -624,12 +648,12 @@ export const PracticePage: React.FC = () => {
                 return (
                   <span
                     key={cluster.index}
-                    ref={state === 'active' ? activeClusterRef : undefined}
+                    ref={state === 'active' || state === 'error' ? activeClusterRef : undefined}
                     className={`inline-block rounded-md px-[0.14em] transition-colors ${
-                      state === 'active'
-                        ? 'bg-lotus-soft ring-2 ring-lotus/45 caret-pulse'
-                        : state === 'error'
-                          ? 'bg-rose-soft text-rose underline decoration-rose/70'
+                      state === 'error'
+                        ? 'bg-rose-soft text-rose ring-2 ring-rose/60 underline decoration-rose/70 error-shake'
+                        : state === 'active'
+                          ? 'bg-lotus-soft ring-2 ring-lotus/45 caret-pulse'
                           : state === 'correct'
                             ? 'bg-sage-soft/50'
                             : ''
@@ -640,21 +664,44 @@ export const PracticePage: React.FC = () => {
                 );
               }
 
-              // Render intact Myanmar syllable cluster (prevents HarfBuzz ligature detachment!)
-              const className =
-                state === 'correct'
-                  ? 'text-sage'
-                  : state === 'error'
-                    ? 'rounded-xl bg-rose-soft px-1 text-rose underline decoration-rose/75 decoration-2 underline-offset-4'
-                    : state === 'active'
-                      ? 'rounded-xl bg-lotus-soft px-1 text-ink ring-2 ring-lotus/45 shadow-glow'
-                      : 'text-muted/75';
+              // Partially typed or active cluster updates per keystroke (e.g. သ -> သည -> သည်)
+              // while completed/pending clusters keep intact canonical HarfBuzz shaping.
+              if (state === 'active' || state === 'error') {
+                const isError = item.hasMismatch;
+                return (
+                  <span
+                    key={isError ? `${cluster.index}-err-${session.mistakeKeystrokes}` : cluster.index}
+                    ref={activeClusterRef}
+                    className={`inline-flex items-baseline rounded-xl px-1 transition-all duration-100 ${
+                      isError
+                        ? 'bg-rose-soft ring-2 ring-rose/60 error-shake'
+                        : 'bg-lotus-soft ring-2 ring-lotus/45 shadow-glow'
+                    }`}
+                  >
+                    {item.typedDisplay && (
+                      <span className="text-sage">{item.typedDisplay}</span>
+                    )}
+                    <span
+                      className={
+                        isError
+                          ? 'text-rose underline decoration-rose/80 decoration-2 underline-offset-4'
+                          : item.typedDisplay
+                            ? 'text-lotus'
+                            : 'text-ink'
+                      }
+                    >
+                      {item.remainingDisplay}
+                    </span>
+                  </span>
+                );
+              }
 
               return (
                 <span
                   key={cluster.index}
-                  ref={state === 'active' ? activeClusterRef : undefined}
-                  className={`inline-block transition-all duration-100 ${className}`}
+                  className={`inline-block transition-all duration-100 ${
+                    state === 'correct' ? 'text-sage' : 'text-muted/75'
+                  }`}
                 >
                   {cluster.text}
                 </span>
@@ -665,11 +712,25 @@ export const PracticePage: React.FC = () => {
 
         {/* Gentle subtle footer cue inside canvas */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
-          <span>
-            {settings.inputMode === 'os-ime'
-              ? t.practice.osImeTip
-              : t.practice.freeFlowTip}
-          </span>
+          {session.pendingErrorChar !== null && nextExpectedChar !== null ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose-soft px-2.5 py-0.5 font-bold text-rose">
+              <span>{t.practice.wrongKeyHint}:</span>
+              <span className="font-myanmar text-xs">
+                {getCharMeta(session.pendingErrorChar).display}
+              </span>
+              <span className="opacity-70">·</span>
+              <span>{t.practice.expectedKeyHint}:</span>
+              <span className="font-myanmar text-xs">
+                {getCharMeta(nextExpectedChar).display}
+              </span>
+            </span>
+          ) : (
+            <span>
+              {settings.inputMode === 'os-ime'
+                ? t.practice.osImeTip
+                : t.practice.freeFlowTip}
+            </span>
+          )}
           {settings.inputMode === 'os-ime' && (
             <span className="inline-flex items-center gap-1 rounded-full bg-lotus-soft px-2.5 py-0.5 font-bold text-lotus">
               <KeyboardIcon size={12} />

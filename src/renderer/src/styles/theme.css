@@ -169,9 +169,20 @@ textarea,
   animation: lotusFloat 5s ease-in-out infinite;
 }
 
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.error-shake {
+  animation: errorShake 180ms ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .caret-pulse,
-  .lotus-float {
+  .lotus-float,
+  .error-shake {
     animation: none;
   }
 }
