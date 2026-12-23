@@ -13,7 +13,7 @@ import {
 } from '@shared/types';
 import { audioEngine } from '@/engine/audioEngine';
 
-export type AppPage = 'home' | 'journey' | 'practice' | 'custom' | 'profile' | 'settings';
+export type AppPage = 'home' | 'journey' | 'practice' | 'custom' | 'profile' | 'settings' | 'about';
 
 export type ActivePracticeTarget =
   | {

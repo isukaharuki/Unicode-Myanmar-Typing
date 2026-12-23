@@ -1,5 +1,5 @@
 appId: com.moonlitlotus.myanmartyping
-productName: Moonlit Lotus Typing
+productName: Moonlit Lotus Myanmar Typing
 directories:
   buildResources: resources
   output: release
@@ -21,7 +21,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Moonlit Lotus Typing
+  shortcutName: Moonlit Lotus Myanmar Typing
   artifactName: "${productName}-Setup-${version}.${ext}"
 portable:
   artifactName: "${productName}-Portable-${version}.${ext}"

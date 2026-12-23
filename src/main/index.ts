@@ -1,5 +1,5 @@
 import path from 'path';
-import { app, BrowserWindow, ipcMain, nativeTheme } from 'electron';
+import { app, BrowserWindow, ipcMain, nativeTheme, shell } from 'electron';
 import { z } from 'zod';
 import { StoreRepository } from './store';
 import { exportProfileBackup, importTextDocument, readProfileBackup } from './fileService';
@@ -68,6 +68,18 @@ const SaveParagraphSchema = z.object({
 let mainWindow: BrowserWindow | null = null;
 let store: StoreRepository;
 
+function isAllowedExternalUrl(raw: string): URL | null {
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'mailto:' || parsed.protocol === 'https:') {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function resolveInitialBackground(): string {
   const snapshot = store.getSnapshot();
   const active = snapshot.profiles.find((p) => p.id === snapshot.activeProfileId);
@@ -109,6 +121,28 @@ function createWindow(): void {
 
   mainWindow.on('closed', () => {
     mainWindow = null;
+  });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    const allowed = isAllowedExternalUrl(url);
+    if (allowed) {
+      void shell.openExternal(allowed.toString());
+    }
+    return { action: 'deny' };
+  });
+
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    const devUrl = process.env.ELECTRON_RENDERER_URL;
+    const isSameApp = devUrl
+      ? url.startsWith(devUrl)
+      : url.startsWith('file://');
+    if (!isSameApp) {
+      event.preventDefault();
+      const allowed = isAllowedExternalUrl(url);
+      if (allowed) {
+        void shell.openExternal(allowed.toString());
+      }
+    }
   });
 
   if (process.env.ELECTRON_RENDERER_URL) {
@@ -199,6 +233,26 @@ function registerIpcHandlers(): void {
       return { ...result, store: nextStore };
     }
     return result;
+  });
+
+  ipcMain.handle('shell:open-external', async (_, rawUrl: unknown) => {
+    const urlStr = z.string().min(1).max(300).safeParse(rawUrl);
+    if (!urlStr.success) {
+      return { ok: false, error: 'Invalid link.' };
+    }
+    const allowed = isAllowedExternalUrl(urlStr.data);
+    if (!allowed) {
+      return { ok: false, error: 'Unsupported link protocol.' };
+    }
+    try {
+      await shell.openExternal(allowed.toString());
+      return { ok: true };
+    } catch (err) {
+      return {
+        ok: false,
+        error: err instanceof Error ? err.message : 'Unable to open link.'
+      };
+    }
   });
 
   nativeTheme.on('updated', () => {

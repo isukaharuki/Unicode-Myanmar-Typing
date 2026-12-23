@@ -11,6 +11,7 @@ import { PracticePage } from '@/pages/PracticePage';
 import { CustomStudioPage } from '@/pages/CustomStudioPage';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { AboutPage } from '@/pages/AboutPage';
 
 export const App: React.FC = () => {
   const initialized = useAppStore((s) => s.initialized);
@@ -41,7 +42,7 @@ export const App: React.FC = () => {
       <div className="app-canvas flex h-full w-full items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <LotusEmblem size={56} className="lotus-float" />
-          <div className="text-sm font-bold text-muted">Moonlit Lotus...</div>
+          <div className="text-sm font-bold text-muted">Moonlit Lotus Myanmar Typing...</div>
         </div>
       </div>
     );
@@ -61,6 +62,8 @@ export const App: React.FC = () => {
         return <ProfilePage key="profile" />;
       case 'settings':
         return <SettingsPage key="settings" />;
+      case 'about':
+        return <AboutPage key="about" />;
       default:
         return <HomePage key="home" />;
     }

@@ -110,7 +110,7 @@ export async function readProfileBackup(window: BrowserWindow | null): Promise<B
     ) {
       return {
         canceled: false,
-        error: 'This file is not a valid Moonlit Lotus Typing backup.'
+        error: 'This file is not a valid Moonlit Lotus Myanmar Typing backup.'
       };
     }
     return {

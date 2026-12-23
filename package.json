@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Soft fantasy Windows desktop app for practicing Myanmar (Unicode) typing from basic to advanced levels.",
   "main": "./out/main/index.js",
-  "author": "Moonlit Lotus Typing",
+  "author": "Htet Myet Htun <isukaharuki@gmail.com>",
   "license": "MIT",
   "scripts": {
     "dev": "electron-vite dev",

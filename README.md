@@ -1,4 +1,4 @@
-# Moonlit Lotus Typing — လရောင်ကြာပန်း
+# Moonlit Lotus Myanmar Typing — လရောင်ကြာပန်း
 
 A calm, soft-fantasy Windows desktop app for practicing **Myanmar (Unicode)** touch typing from basic home-row vowels to stacked Pali conjuncts, Kinzi, proverbs, reports, and custom paragraphs.
 
@@ -26,3 +26,9 @@ npm run test         # Run Vitest unit & curriculum reachability tests
 npm run build        # Build production main/preload/renderer bundles
 npm run dist:win     # Package Windows NSIS installer + Portable .exe into release/
 ```
+
+## About & Contact
+
+- **Developer:** Developed by Htet Myet Htun
+- **Email:** [isukaharuki@gmail.com](mailto:isukaharuki@gmail.com)
+- **Telegram:** [t.me/htetmyethtun](https://t.me/htetmyethtun)

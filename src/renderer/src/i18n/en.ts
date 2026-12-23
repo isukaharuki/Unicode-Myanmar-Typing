@@ -1,12 +1,13 @@
 export const en = {
-  appName: 'Moonlit Lotus',
-  appSubtitle: 'Myanmar Unicode Typing',
+  appName: 'Moonlit Lotus Myanmar Typing',
+  appSubtitle: 'Unicode Touch Typing',
   nav: {
     home: 'Sanctuary',
     journey: 'Journey Map',
     custom: 'Custom Studio',
     profile: 'Profiles & Stats',
-    settings: 'Settings'
+    settings: 'Settings',
+    about: 'About'
   },
   topbar: {
     freeExplore: 'Free Explore',
@@ -189,6 +190,31 @@ export const en = {
     keymapReference: 'Active Layout Keymap Reference',
     unshifted: 'Normal',
     shifted: 'Shift'
+  },
+  about: {
+    title: 'About & Contact',
+    subtitle: 'Meet the creator and reach out for feedback, suggestions, or collaboration.',
+    versionLabel: 'Version',
+    description:
+      'A calm, soft-fantasy Windows desktop app for practicing Myanmar (Unicode) touch typing — from home-row vowels to stacked Pali conjuncts, Kinzi, proverbs, and custom paragraphs.',
+    developerHeading: 'Developer & Contact',
+    developedBy: 'Developed by Htet Myet Htun',
+    roleHint: 'Creator & maintainer of Moonlit Lotus Myanmar Typing',
+    emailLabel: 'Email',
+    telegramLabel: 'Telegram',
+    copyLabel: 'Copy',
+    copiedToast: 'Copied to clipboard:',
+    openLinkError: 'Could not open link:',
+    highlightsHeading: 'App Highlights',
+    highlightRealmsTitle: '5 Realms · 32 Levels',
+    highlightRealmsDesc: 'Progressive curriculum from basics to advanced mastery with Free Explore.',
+    highlightLayoutsTitle: 'Dual Myanmar Layouts',
+    highlightLayoutsDesc: 'Pyidaungsu / Myanmar3 (ေ-first) and Windows Visual Order support.',
+    highlightZawgyiTitle: 'Zawgyi Converter',
+    highlightZawgyiDesc: 'Live detection and one-click conversion to standard Myanmar Unicode.',
+    highlightOfflineTitle: 'Offline Multi-Profile',
+    highlightOfflineDesc: 'Local JSON storage with backup export/import and bilingual UI.',
+    licenseNote: 'MIT License · Made with care for Myanmar Unicode learners.'
   }
 };
 

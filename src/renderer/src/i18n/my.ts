@@ -8,7 +8,8 @@ export const my: TranslationDict = {
     journey: 'အဆင့်မြေပုံ',
     custom: 'စိတ်ကြိုက်စာပိုဒ်',
     profile: 'ကိုယ်ရေးနှင့် မှတ်တမ်း',
-    settings: 'ဆက်တင်များ'
+    settings: 'ဆက်တင်များ',
+    about: 'အကြောင်းအရာ'
   },
   topbar: {
     freeExplore: 'လွတ်လပ်စွာလေ့ကျင့်',
@@ -191,5 +192,30 @@ export const my: TranslationDict = {
     keymapReference: 'လက်ရှိလက်ကွက် ဇယားအညွှန်း',
     unshifted: 'ပုံမှန်',
     shifted: 'Shift'
+  },
+  about: {
+    title: 'အက်ပ်အကြောင်းနှင့် ဆက်သွယ်ရန်',
+    subtitle: 'ဖန်တီးသူအကြောင်းနှင့် အကြံပြုချက်များ၊ ဆက်သွယ်မှုများအတွက် အချက်အလက်များ။',
+    versionLabel: 'ဗားရှင်း',
+    description:
+      'အခြေခံမူလတန်းသရများမှသည် ပါဌ်ဆင့်စာလုံးများ၊ ကင်းစီး၊ စကားပုံများနှင့် စိတ်ကြိုက်စာပိုဒ်များအထိ စိတ်အေးချမ်းစွာ လေ့ကျင့်နိုင်သည့် မြန်မာ (ယူနီကုဒ်) လက်ကွက်လေ့ကျင့်ရေး Windows အက်ပ်။',
+    developerHeading: 'ဖန်တီးသူနှင့် ဆက်သွယ်ရန်',
+    developedBy: 'Developed by Htet Myet Htun',
+    roleHint: 'Moonlit Lotus Myanmar Typing ကို ဖန်တီးပြုစုသူ',
+    emailLabel: 'အီးမေးလ်',
+    telegramLabel: 'တယ်လီဂရမ်',
+    copyLabel: 'ကူးယူရန်',
+    copiedToast: 'Clipboard သို့ ကူးယူပြီးပါပြီ:',
+    openLinkError: 'လင့်ခ်ဖွင့်၍ မရပါ:',
+    highlightsHeading: 'အက်ပ်၏ အဓိကအင်္ဂါရပ်များ',
+    highlightRealmsTitle: 'နယ်ပယ် ၅ ခု · အဆင့် ၃၂ ခု',
+    highlightRealmsDesc: 'အခြေခံမှ အဆင့်မြင့်အထိ အဆင့်လိုက် သင်ခန်းစာများနှင့် လွတ်လပ်စွာလေ့ကျင့်မှု။',
+    highlightLayoutsTitle: 'မြန်မာလက်ကွက် နှစ်မျိုး',
+    highlightLayoutsDesc: 'Pyidaungsu / Myanmar3 (ေ-ရှေ့) နှင့် Windows Visual Order ပံ့ပိုးမှု။',
+    highlightZawgyiTitle: 'ဇော်ဂျီမှ ယူနီကုဒ် ပြောင်းစနစ်',
+    highlightZawgyiDesc: 'ဇော်ဂျီစာသားကို အလိုအလျောက် စစ်ဆေးပြီး တစ်ချက်နှိပ်၍ ယူနီကုဒ်ပြောင်းနိုင်။',
+    highlightOfflineTitle: 'အော့ဖ်လိုင်း ပရိုဖိုင်စုံစနစ်',
+    highlightOfflineDesc: 'Backup ထုတ်/သွင်းနိုင်သော ဒေသတွင်း သိမ်းဆည်းမှုနှင့် ဘာသာစကား နှစ်မျိုးစနစ်။',
+    licenseNote: 'MIT License · မြန်မာယူနီကုဒ် လေ့လာသူများအတွက် စေတနာဖြင့် ဖန်တီးထားပါသည်။'
   }
 };

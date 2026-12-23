@@ -31,6 +31,7 @@ export interface ElectronApi {
   importTextFile: () => Promise<ImportedFileResult>;
   exportProfileBackup: (profileId: string) => Promise<BackupResult>;
   importProfileBackup: () => Promise<BackupResult & { store?: StoreData }>;
+  openExternal: (url: string) => Promise<{ ok: boolean; error?: string }>;
 }
 
 const api: ElectronApi = {
@@ -62,7 +63,8 @@ const api: ElectronApi = {
   resetProgress: (profileId) => ipcRenderer.invoke('store:reset-progress', profileId),
   importTextFile: () => ipcRenderer.invoke('file:import-text'),
   exportProfileBackup: (profileId) => ipcRenderer.invoke('file:export-backup', profileId),
-  importProfileBackup: () => ipcRenderer.invoke('file:import-backup')
+  importProfileBackup: () => ipcRenderer.invoke('file:import-backup'),
+  openExternal: (url) => ipcRenderer.invoke('shell:open-external', url)
 };
 
 contextBridge.exposeInMainWorld('api', api);

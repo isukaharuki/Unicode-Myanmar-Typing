@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Home, Map, BookOpenText, Users, Settings } from 'lucide-react';
+import { Home, Map, BookOpenText, Users, Settings, Info } from 'lucide-react';
 import { useAppStore, useActiveSettings, type AppPage } from '@/store/useAppStore';
 import { useTranslations } from '@/i18n';
 
 interface NavItem {
   id: AppPage;
   icon: React.FC<{ size?: number; className?: string }>;
-  labelKey: 'home' | 'journey' | 'custom' | 'profile' | 'settings';
+  labelKey: 'home' | 'journey' | 'custom' | 'profile' | 'settings' | 'about';
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -15,7 +15,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'journey', icon: Map, labelKey: 'journey' },
   { id: 'custom', icon: BookOpenText, labelKey: 'custom' },
   { id: 'profile', icon: Users, labelKey: 'profile' },
-  { id: 'settings', icon: Settings, labelKey: 'settings' }
+  { id: 'settings', icon: Settings, labelKey: 'settings' },
+  { id: 'about', icon: Info, labelKey: 'about' }
 ];
 
 export const Sidebar: React.FC = () => {
