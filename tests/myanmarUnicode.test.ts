@@ -76,4 +76,25 @@ describe('myanmarUnicode', () => {
     // Logical mode preserves raw storage order
     expect(reorderClusterForTypingOrder(Array.from('ရော'), 'logical')).toEqual(['ရ', 'ေ', 'ာ']);
   });
+
+  it('reorders ့် as ်+့ and ုံ as ံ+ု for everyday Myanmar typing (ဖြင့်, သုံး)', () => {
+    expect(reorderClusterForTypingOrder(Array.from('င့်'), 'e-first')).toEqual(['င', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('န့်'), 'e-first')).toEqual(['န', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('သုံး'), 'e-first')).toEqual(['သ', 'ံ', 'ု', 'း']);
+    expect(reorderClusterForTypingOrder(Array.from('ပုံ'), 'e-first')).toEqual(['ပ', 'ံ', 'ု']);
+    expect(reorderClusterForTypingOrder(Array.from('ပြုံး'), 'visual')).toEqual([
+      'ြ',
+      'ပ',
+      'ံ',
+      'ု',
+      'း'
+    ]);
+    // Logical / OS IME mode still expects ် before ့ (consonant -> ် -> ့), while preserving ု+ံ
+    expect(reorderClusterForTypingOrder(Array.from('င့်'), 'logical')).toEqual(['င', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('န့်'), 'logical')).toEqual(['န', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('ခ့်'), 'logical')).toEqual(['ခ', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('လ့်'), 'logical')).toEqual(['လ', '်', '့']);
+    expect(reorderClusterForTypingOrder(Array.from('စ်'), 'logical')).toEqual(['စ', '်']);
+    expect(reorderClusterForTypingOrder(Array.from('သုံး'), 'logical')).toEqual(['သ', 'ု', 'ံ', 'း']);
+  });
 });

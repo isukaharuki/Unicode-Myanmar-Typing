@@ -143,6 +143,37 @@ describe('typingSession (per-keystroke progress & stop-on-error)', () => {
     expect(logicalSession.targetChars).toEqual(['ရ', 'ေ', 'ာ', 'င', '်']);
   });
 
+  it('types ဖြင့် as ဖ+ြ+င+်+့ and သုံး as သ+ံ+ု+း with matching remaining marks', () => {
+    let s1 = createTypingSession('ဖြင့်');
+    expect(s1.targetChars).toEqual(['ဖ', 'ြ', 'င', '်', '့']);
+    s1 = commitSessionOutput(s1, 'ဖြင', 1000).nextState;
+    expect(computeSyllableStates(s1)[1].typedDisplay).toBe('င');
+    expect(computeSyllableStates(s1)[1].remainingDisplay).toBe('\u25CC်\u25CC့');
+    s1 = commitSessionOutput(s1, '်', 1100).nextState;
+    expect(computeSyllableStates(s1)[1].typedDisplay).toBe('င်');
+    expect(computeSyllableStates(s1)[1].remainingDisplay).toBe('\u25CC့');
+    const done1 = commitSessionOutput(s1, '့', 1200);
+    expect(done1.hadError).toBe(false);
+    expect(done1.completed).toBe(true);
+    expect(computeSyllableStates(done1.nextState)[1].typedDisplay).toBe('င့်');
+
+    let s2 = createTypingSession('သုံး');
+    expect(s2.targetChars).toEqual(['သ', 'ံ', 'ု', 'း']);
+    s2 = commitSessionOutput(s2, 'သ', 1000).nextState;
+    expect(computeSyllableStates(s2)[0].typedDisplay).toBe('သ');
+    expect(computeSyllableStates(s2)[0].remainingDisplay).toBe('\u25CCံ\u25CCု\u25CCး');
+    s2 = commitSessionOutput(s2, 'ံ', 1100).nextState;
+    expect(computeSyllableStates(s2)[0].typedDisplay).toBe('သံ');
+    expect(computeSyllableStates(s2)[0].remainingDisplay).toBe('\u25CCု\u25CCး');
+    s2 = commitSessionOutput(s2, 'ု', 1200).nextState;
+    expect(computeSyllableStates(s2)[0].typedDisplay).toBe('သုံ');
+    expect(computeSyllableStates(s2)[0].remainingDisplay).toBe('\u25CCး');
+    const done2 = commitSessionOutput(s2, 'း', 1300);
+    expect(done2.hadError).toBe(false);
+    expect(done2.completed).toBe(true);
+    expect(computeSyllableStates(done2.nextState)[0].typedDisplay).toBe('သုံး');
+  });
+
   it('truncates custom practice cleanly in syllable-count mode', () => {
     const session = createTypingSession('ကေ ခါ ငိ စု ဆေ', {
       kind: 'syllables',

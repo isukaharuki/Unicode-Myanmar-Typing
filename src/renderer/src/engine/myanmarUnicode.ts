@@ -8,7 +8,10 @@
 export const MYANMAR_VIRAMA = '\u1039'; // ္
 export const MYANMAR_ASAT = '\u103A'; // ်
 export const MYANMAR_NGA = '\u1004'; // င
+export const MYANMAR_VOWEL_U = '\u102F'; // ု
 export const MYANMAR_E = '\u1031'; // ေ
+export const MYANMAR_ANUSVARA = '\u1036'; // ံ
+export const MYANMAR_AUKMYIT = '\u1037'; // ့
 export const MYANMAR_MEDIAL_RA = '\u103C'; // ြ
 export const MYANMAR_MEDIAL_YA = '\u103B'; // ျ
 export const MYANMAR_MEDIAL_WA = '\u103D'; // ွ
@@ -350,16 +353,33 @@ export type TypingOrderMode = 'e-first' | 'visual' | 'logical';
  *
  * - `'e-first'` (default): matches everyday Myanmar typing — `ေ` is typed BEFORE
  *   the consonant (e.g. `ရောင်` -> `ေ ရ ာ င ်`, `ကျေး` -> `ေ က ျ း`, `ပြော` -> `ေ ပ ြ ာ`,
- *   `သင်္ဘော` -> `င ် ္ ေ ဘ ာ`).
- * - `'visual'`: moves both `ေ` and `ြ` before the consonant (`ကြေ` -> `ေ ြ က`).
- * - `'logical'`: keeps strict Unicode storage order (`ရော` -> `ရ ေ ာ`).
+ *   `သင်္ဘော` -> `င ် ္ ေ ဘ ာ`), `်` before `့` (`ဖြင့်` -> `ဖ ြ င ် ့`), and
+ *   `ံ` before `ု` (`သုံး` -> `သ ံ ု း`).
+ * - `'visual'`: moves both `ေ` and `ြ` before the consonant (`ကြေ` -> `ေ ြ က`), plus
+ *   `်` before `့` and `ံ` before `ု`.
+ * - `'logical'`: keeps consonants before `ေ`/medials and `ု` before `ံ`, while still
+ *   expecting `်` before `့` (`င့်` -> `င ် ့`, `န့်` -> `န ် ့`, `ခ့်` -> `ခ ် ့`, `လ့်` -> `လ ် ့`).
  */
 export function reorderClusterForTypingOrder(
   clusterChars: string[],
   orderMode: TypingOrderMode
 ): string[] {
-  if (orderMode === 'logical' || clusterChars.length <= 1) {
+  if (clusterChars.length <= 1) {
     return clusterChars;
+  }
+
+  // Always expect `်` before `့` (`consonant -> ် -> ့`) across all modes, including logical / OS IME.
+  if (orderMode === 'logical') {
+    const next = [...clusterChars];
+    let changed = false;
+    for (let i = 0; i < next.length - 1; i += 1) {
+      if (next[i] === MYANMAR_AUKMYIT && next[i + 1] === MYANMAR_ASAT) {
+        next[i] = MYANMAR_ASAT;
+        next[i + 1] = MYANMAR_AUKMYIT;
+        changed = true;
+      }
+    }
+    return changed ? next : clusterChars;
   }
 
   // Separate optional leading Kinzi (င + ် + ္) so `ေ` lands right before the base consonant.
@@ -395,11 +415,29 @@ export function reorderClusterForTypingOrder(
     }
   }
 
-  if (leadingE.length === 0 && leadingRa.length === 0) {
+  // Everyday Myanmar combining-mark typing order:
+  // - `့` + `်` (U+1037 U+103A) -> `်` + `့` (e.g. `င့်` -> `င ် ့`, `န့်` -> `န ် ့`)
+  // - `ု` + `ံ` (U+102F U+1036) -> `ံ` + `ု` (e.g. `သုံး` -> `သ ံ ု း`, `ပုံ` -> `ပ ံ ု`)
+  const reorderedRest = [...rest];
+  let changed = leadingE.length > 0 || leadingRa.length > 0;
+  for (let i = 0; i < reorderedRest.length - 1; i += 1) {
+    const a = reorderedRest[i];
+    const b = reorderedRest[i + 1];
+    if (
+      (a === MYANMAR_AUKMYIT && b === MYANMAR_ASAT) ||
+      (a === MYANMAR_VOWEL_U && b === MYANMAR_ANUSVARA)
+    ) {
+      reorderedRest[i] = b;
+      reorderedRest[i + 1] = a;
+      changed = true;
+    }
+  }
+
+  if (!changed) {
     return clusterChars;
   }
 
-  return [...kinziPrefix, ...leadingE, ...leadingRa, ...rest];
+  return [...kinziPrefix, ...leadingE, ...leadingRa, ...reorderedRest];
 }
 
 export function getCharMeta(ch: string): CharMeta {

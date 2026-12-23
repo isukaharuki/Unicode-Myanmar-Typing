@@ -120,9 +120,9 @@ export const KEYBOARD_LAYOUTS: Record<LayoutId, KeyboardLayout> = {
     nameMy: 'ပြည်ထောင်စု / Myanmar3 (ေ အရင်ရိုက်)',
     orderMode: 'e-first',
     descriptionEn:
-      'Everyday Myanmar typing order: type ေ (A) FIRST before the consonant (e.g. ရောင် → ေ + ရာင်).',
+      'Everyday Myanmar typing order: type ေ (A) before the consonant (ရောင် → ေ+ရာင်), ် before ့ (ဖြင့် → ဖ+ြ+င+်+့), and ံ before ု (သုံး → သ+ံ+ု+း).',
     descriptionMy:
-      'မြန်မာလူမျိုးများ အသုံးများသောအစဉ် — သဝေထိုး ေ (A) ကို ဗျည်းရှေ့မှ အရင်ရိုက်ပါ (ဥပမာ ရောင် → ေ + ရာင်)။',
+      'မြန်မာလူမျိုးများ အသုံးများသောအစဉ် — ေ (A) ကို ဗျည်းရှေ့ (ရောင် → ေ+ရာင်)၊ ် ကို ့ ရှေ့ (ဖြင့် → ဖ+ြ+င+်+့) နှင့် ံ ကို ု ရှေ့ (သုံး → သ+ံ+ု+း) ရိုက်ပါ။',
     keys: BASE_KEYS
   },
   'windows-visual': {
@@ -142,9 +142,9 @@ export const KEYBOARD_LAYOUTS: Record<LayoutId, KeyboardLayout> = {
     nameMy: 'ယူနီကုဒ် သိမ်းဆည်းအစဉ် (Consonant First)',
     orderMode: 'logical',
     descriptionEn:
-      'Type consonants strictly first before ေ and medials, matching raw Unicode code-point order (e.g. ရောင် → ရ + ေ + ာ + င + ်).',
+      'Type consonants first before ေ and medials (ရောင် → ရ+ေ+ာ+င+်), while still typing ် before ့ (င့် → င+်+့, န့် → န+်+့).',
     descriptionMy:
-      'ယူနီကုဒ်သိမ်းဆည်းအစဉ်အတိုင်း ဗျည်းကို အရင်ဆုံးရိုက်နှိပ်ရသည် (ဥပမာ ရောင် → ရ + ေ + ာ + င + ်)။',
+      'ဗျည်းကို အရင်ဆုံးရိုက်နှိပ်ရသည် (ရောင် → ရ+ေ+ာ+င+်)။ သို့သော် ့် တွင် ် ကို ့ ရှေ့မှ ရိုက်ပါ (င့် → င+်+့၊ န့် → န+်+့)။',
     keys: BASE_KEYS
   }
 };

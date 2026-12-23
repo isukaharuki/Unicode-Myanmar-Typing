@@ -293,7 +293,8 @@ function formatClusterFragment(chars: string[]): string {
 
 function splitPartialClusterForDisplay(
   canonicalClusterText: string,
-  typedInOrder: string[]
+  typedInOrder: string[],
+  remainingInOrder: string[]
 ): { typedDisplay: string; remainingDisplay: string } {
   const remainingCounts = new Map<string, number>();
   for (const ch of typedInOrder) {
@@ -313,9 +314,14 @@ function splitPartialClusterForDisplay(
     }
   }
 
+  const remainingHasBase = untypedCanonical.some((ch) => !isMyanmarCombiningMark(ch));
   return {
     typedDisplay: formatClusterFragment(typedCanonical),
-    remainingDisplay: formatClusterFragment(untypedCanonical)
+    // Keep shaped base fragments in canonical order, while standalone remaining marks follow typing order
+    // (e.g. `ဖြင့်` -> `◌်◌့`, `သုံး` -> `◌ံ◌ု◌း`).
+    remainingDisplay: formatClusterFragment(
+      remainingHasBase ? untypedCanonical : remainingInOrder
+    )
   };
 }
 
@@ -347,9 +353,11 @@ export function computeSyllableStates(state: TypingSessionState): SyllableRender
 
     if (isPartiallyTyped) {
       const typedSliceChars = state.typedChars.slice(cluster.start, cursor);
+      const remainingSliceChars = state.targetChars.slice(cursor, cluster.end);
       const { typedDisplay, remainingDisplay } = splitPartialClusterForDisplay(
         cluster.text,
-        typedSliceChars
+        typedSliceChars,
+        remainingSliceChars
       );
       return {
         cluster,
