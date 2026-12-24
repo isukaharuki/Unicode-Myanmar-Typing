@@ -206,6 +206,7 @@ export const my: TranslationDict = {
     roleHint: 'Moonlit Lotus Myanmar Typing ကို ဖန်တီးပြုစုသူ',
     emailLabel: 'အီးမေးလ်',
     telegramLabel: 'တယ်လီဂရမ်',
+    githubLabel: 'GitHub Repository (ဒေါင်းလုဒ်နှင့် အပ်ဒိတ်များ)',
     copyLabel: 'ကူးယူရန်',
     copiedToast: 'Clipboard သို့ ကူးယူပြီးပါပြီ:',
     openLinkError: 'လင့်ခ်ဖွင့်၍ မရပါ:',

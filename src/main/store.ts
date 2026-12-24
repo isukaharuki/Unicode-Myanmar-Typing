@@ -91,15 +91,62 @@ function validateStoreShape(raw: unknown): raw is StoreData {
   );
 }
 
+// Exact pre-expansion (v1.3.2) starter contents so unmodified starter entries upgrade automatically
+// while preserving any user-edited paragraphs and recorded stats.
+const LEGACY_STARTER_CONTENTS: Record<string, string> = {
+  'starter-moonlit-pond':
+    'ညချမ်းအချိန်မှာ လရောင်သည် ကြာကန်ရေပြင်ပေါ်သို့ ငြိမ်းချမ်းစွာ ကျရောက်နေသည်။ လေညင်းလေး တိုက်ခတ်လိုက်တိုင်း ကြာပန်းရနံ့သင်းသင်းက စိတ်နှလုံးကို အေးချမ်းစေသည်။ စာလုံးတစ်လုံးချင်းစီကို စိတ်ရှည်ရှည်နှင့် မှန်ကန်စွာ လေ့ကျင့်ရင်း မြန်မာယူနီကုဒ် လက်ကွက်ကို ကျွမ်းကျင်လာပါလိမ့်မည်။',
+  'starter-morning-cloud':
+    'နံနက်ခင်း နေရောင်ခြည်နွေးနွေးလေး ပေါ်ထွက်လာသောအခါ တောင်တန်းများကြားမှ တိမ်တိုက်ဖြူဖြူလေးများ ဖြည်းဖြည်းချင်း လွင့်မျောသွားကြသည်။ ငှက်ကလေးများ၏ သာယာသော တေးသံကို နားထောင်ရင်း နေ့သစ်တစ်ခုကို အေးချမ်းပျော်ရွှင်စွာ စတင်လိုက်ကြပါစို့။',
+  'starter-bilingual-notes':
+    'Myanmar Unicode စံနှုန်းဖြင့် စာရိုက်ရာတွင် ၂၀၂၆ ခုနှစ်၌ အဆင်ပြေလွယ်ကူစွာ အသုံးပြုနိုင်ပါသည်။ နေ့စဉ် ၁၅ မိနစ်ခန့် လေ့ကျင့်ပါက Accuracy ၉၅% အထက်သို့ အလွယ်တကူ ရောက်ရှိနိုင်ပြီး စာရိုက်နှုန်းလည်း တိုးတက်လာမည် ဖြစ်ပါသည်။',
+  'starter-beginner-warmup':
+    'မင်္ဂလာပါ။ ဒီနေ့ စိတ်အေးအေးထားပြီး စာရိုက်လေ့ကျင့်ကြပါစို့။ ဖြည်းဖြည်းနှင့် မှန်မှန် ရိုက်နှိပ်ခြင်းဖြင့် လက်ချောင်းများ သွက်လက်လာပါမည်။ အသုံးများသော ကေ၊ မေ၊ သေ၊ ကြေ၊ မြေ၊ သင့်၊ န့်၊ သုံး၊ ပုံ စသည့် စာလုံးများကို နေ့စဉ် ပြန်လည်လေ့ကျင့်ပေးပါ။',
+  'starter-daily-conversation':
+    'မင်္ဂလာပါ ကိုအောင်၊ ဒီနေ့ မနက်ခင်း ရာသီဥတုက သိပ်သာယာတာပဲနော်။ ဟုတ်ပါတယ်၊ လေညင်းလေး တိုက်နေလို့ လမ်းလျှောက်ရတာ အရမ်းအဆင်ပြေတယ်။ လက်ဖက်ရည် ချိုဆိမ့် တစ်ခွက်နဲ့ မုန့်ဟင်းခါး တစ်ပွဲလောက် အတူသောက်ပြီးမှ ရုံးကို သွားကြရအောင်။ ကောင်းတာပေါ့၊ အခု နံနက် ၇ နာရီ ၃၀ မိနစ်ပဲ ရှိသေးတော့ အချိန်အများကြီး ကျန်ပါသေးတယ်။',
+  'starter-myanmar-proverbs':
+    'ပညာရွှေအိုး လူမခိုး။ အချိန်နှင့် ဒီရေသည် လူကို မစောင့်။ စိတ်ရှည်လက်ရှည် လေ့လာပါက မဖြစ်နိုင်သော အရာမရှိပေ။ ဖြည်းဖြည်းနှင့် မှန်မှန် သွားလျှင် ပန်းတိုင်သို့ မုချရောက်ရှိမည် ဖြစ်၏။ ဇွဲ၊ လုံ့လ၊ ဝီရိယတို့ဖြင့် မိမိရည်မှန်းချက်ကို မဆုတ်မနစ် ဆက်လက်ကြိုးစားကြပါ။',
+  'starter-lantern-story':
+    'မြစ်ကမ်းဘေးက ရွာလေးတစ်ရွာမှာ ညနေစောင်းချိန်ရောက်တိုင်း အိမ်တိုင်းက မီးပုံးဝါဝါလေးများကို ထွန်းညှိလေ့ရှိကြသည်။ မြစ်ရေပြင်ပေါ်တွင် ထိုမီးပုံးရောင်များ ဟပ်ထိုးကာ ကြယ်ကလေးများ ကြွေကျနေသကဲ့သို့ လှပနေ၏။ ရွာသားများသည် နေ့စဉ်အလုပ်တာဝန်များ ပြီးဆုံးချိန်၌ ဘုရားကျောင်းဝင်းအတွင်း စုဝေးကြပြီး နွေးထွေးသော စကားလုံးများဖြင့် တစ်နေ့တာအကြောင်းအရာများကို မျှဝေကြသည်။ ထိုကဲ့သို့ ငြိမ်းချမ်းသော အလေ့အထလေးများသည် စိတ်နှလုံးကို အမှန်တကယ် ကြည်လင်အေးချမ်းစေပါသည်။',
+  'starter-office-letter':
+    'လေးစားအပ်ပါသော အဖွဲ့ဝင်များခင်ဗျာ။ ၂၀၂၆ ခုနှစ်၊ ၁၂ လပိုင်း ၂၈ ရက်နေ့ နံနက် ၉ နာရီတွင် အထူးအစည်းအဝေးတစ်ရပ်ကို ရုံးချုပ်အစည်းအဝေးခန်းမ၌ ကျင်းပပြုလုပ်မည် ဖြစ်ပါကြောင်း အသိပေးအကြောင်းကြားအပ်ပါသည်။ အစည်းအဝေးတွင် လာမည့်နှစ် စီမံကိန်းများနှင့် လုပ်ငန်းစဉ်များကို ဆွေးနွေးမည်ဖြစ်၍ မိမိတို့ဌာနအလိုက် အစီရင်ခံစာများကို ကြိုတင်ပြင်ဆင်၍ တက်ရောက်ပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ လေးစားစွာဖြင့်၊ စီမံခန့်ခွဲရေးဌာန။',
+  'starter-news-numbers-report':
+    '၂၀၂၆ ခုနှစ် စာရင်းအချက်အလက်များအရ မြန်မာယူနီကုဒ် လက်ကွက်လေ့ကျင့်သူ ၁,၂၅၀ ဦး အနက် ၉၂% သည် တစ်လအတွင်း တိကျမှု ၉၅% အထက်သို့ ရောက်ရှိခဲ့ကြသည်။ နေ့စဉ် မိနစ် ၂၀ မှ ၃၀ အထိ (တစ်ပတ်လျှင် ၅ ရက်) ပုံမှန်လေ့ကျင့်သူများသည် ပျမ်းမျှ SPM ၂၄ မှ ၃၈ အထိ တိုးတက်လာကြောင်း မှတ်တမ်းများအရ သိရှိရပါသည်။',
+  'starter-mixed-tech-notes':
+    'Moonlit Lotus Myanmar Typing တွင် Ctrl+Space နှိပ်၍ English နှင့် Myanmar အကြား လွယ်ကူစွာ ပြောင်းလဲနိုင်ပါသည်။ အမှားရိုက်မိပါက အနီရောင်ပြပြီး Backspace ဖြင့် ရှင်းလင်းနိုင်သည့်အပြင် Profiles & Analytics Hall မှတစ်ဆင့် JSON Backup ကို export သို့မဟုတ် import ပြုလုပ်၍ သိမ်းဆည်းထားနိုင်ပါသည်။ နေ့စဉ် Practice ပြုလုပ်ရင်း Accuracy 98% နှင့် SPM 35+ ရည်မှန်းချက်ကို အရောက်လှမ်းကြပါစို့။'
+};
+
 function mergeMissingStarterParagraphs(existing: CustomParagraph[]): CustomParagraph[] {
-  const existingIds = new Set(existing.map((p) => p.id));
+  const starterById = new Map(STARTER_CUSTOM_PARAGRAPHS.map((p) => [p.id, p]));
   const now = new Date().toISOString();
+
+  const upgraded = existing.map((item) => {
+    const starter = starterById.get(item.id);
+    const legacyContent = LEGACY_STARTER_CONTENTS[item.id];
+    if (
+      starter &&
+      legacyContent &&
+      item.title === starter.title &&
+      item.content === legacyContent
+    ) {
+      return {
+        ...item,
+        content: starter.content,
+        wordCount: starter.wordCount,
+        syllableCount: starter.syllableCount,
+        updatedAt: now
+      };
+    }
+    return item;
+  });
+
+  const existingIds = new Set(upgraded.map((p) => p.id));
   const missing = STARTER_CUSTOM_PARAGRAPHS.filter((p) => !existingIds.has(p.id)).map((p) => ({
     ...p,
     createdAt: now,
     updatedAt: now
   }));
-  return missing.length > 0 ? [...existing, ...missing] : existing;
+  return missing.length > 0 ? [...upgraded, ...missing] : upgraded;
 }
 
 function normalizeStore(data: StoreData): StoreData {

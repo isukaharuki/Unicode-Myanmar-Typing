@@ -32,3 +32,4 @@ npm run dist:win     # Package Windows NSIS installer + Portable .exe into relea
 - **Developer:** Developed by Htet Myet Htun
 - **Email:** [isukaharuki@gmail.com](mailto:isukaharuki@gmail.com)
 - **Telegram:** [t.me/htetmyethtun](https://t.me/htetmyethtun)
+- **GitHub:** [github.com/isukaharuki/Unicode-Myanmar-Typing](https://github.com/isukaharuki/Unicode-Myanmar-Typing)

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Mail,
   Send,
+  Github,
   ExternalLink,
   Copy,
   Check,
@@ -16,17 +17,19 @@ import { useAppStore, useActiveSettings } from '@/store/useAppStore';
 import { useTranslations } from '@/i18n';
 import { LotusEmblem } from '@/components/AvatarBadge';
 
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.3.3';
 const CONTACT_EMAIL = 'isukaharuki@gmail.com';
 const CONTACT_EMAIL_HREF = 'mailto:isukaharuki@gmail.com';
 const CONTACT_TELEGRAM = 't.me/htetmyethtun';
 const CONTACT_TELEGRAM_HREF = 'https://t.me/htetmyethtun';
+const CONTACT_GITHUB = 'github.com/isukaharuki/Unicode-Myanmar-Typing';
+const CONTACT_GITHUB_HREF = 'https://github.com/isukaharuki/Unicode-Myanmar-Typing';
 
 export const AboutPage: React.FC = () => {
   const settings = useActiveSettings();
   const showToast = useAppStore((s) => s.showToast);
   const t = useTranslations(settings.language);
-  const [copiedKey, setCopiedKey] = useState<'email' | 'telegram' | null>(null);
+  const [copiedKey, setCopiedKey] = useState<'email' | 'telegram' | 'github' | null>(null);
 
   const handleOpenLink = async (event: React.MouseEvent<HTMLAnchorElement>, url: string): Promise<void> => {
     event.preventDefault();
@@ -36,7 +39,7 @@ export const AboutPage: React.FC = () => {
     }
   };
 
-  const handleCopy = async (key: 'email' | 'telegram', value: string): Promise<void> => {
+  const handleCopy = async (key: 'email' | 'telegram' | 'github', value: string): Promise<void> => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedKey(key);
@@ -191,6 +194,36 @@ export const AboutPage: React.FC = () => {
                 aria-label={`${t.about.copyLabel} ${CONTACT_TELEGRAM}`}
               >
                 {copiedKey === 'telegram' ? <Check size={14} className="text-sage" /> : <Copy size={14} />}
+              </button>
+            </div>
+
+            {/* GitHub Repository */}
+            <div className="flex items-center gap-2 rounded-2xl border border-border/60 bg-surface-soft/50 p-3 transition hover:border-gold/50 sm:col-span-2">
+              <a
+                href={CONTACT_GITHUB_HREF}
+                onClick={(e) => void handleOpenLink(e, CONTACT_GITHUB_HREF)}
+                className="group flex min-w-0 flex-1 items-center gap-3"
+                title={`Open ${CONTACT_GITHUB_HREF}`}
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-soft text-gold">
+                  <Github size={18} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-bold text-muted">{t.about.githubLabel}</div>
+                  <div className="flex items-center gap-1.5 truncate text-xs font-extrabold text-ink group-hover:text-gold">
+                    <span className="truncate">{CONTACT_GITHUB}</span>
+                    <ExternalLink size={12} className="shrink-0 opacity-60 group-hover:opacity-100" />
+                  </div>
+                </div>
+              </a>
+              <button
+                type="button"
+                onClick={() => void handleCopy('github', CONTACT_GITHUB_HREF)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-surface/80 text-muted transition hover:border-gold/50 hover:text-gold"
+                title={t.about.copyLabel}
+                aria-label={`${t.about.copyLabel} ${CONTACT_GITHUB_HREF}`}
+              >
+                {copiedKey === 'github' ? <Check size={14} className="text-sage" /> : <Copy size={14} />}
               </button>
             </div>
           </div>

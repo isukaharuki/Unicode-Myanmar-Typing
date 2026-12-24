@@ -204,6 +204,7 @@ export const en = {
     roleHint: 'Creator & maintainer of Moonlit Lotus Myanmar Typing',
     emailLabel: 'Email',
     telegramLabel: 'Telegram',
+    githubLabel: 'GitHub Repository (Downloads & Updates)',
     copyLabel: 'Copy',
     copiedToast: 'Copied to clipboard:',
     openLinkError: 'Could not open link:',
